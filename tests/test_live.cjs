@@ -53,6 +53,79 @@ test('late, early, stale, incorrect official input, and target results block gen
   assert.throws(() => c.parseArchive(Buffer.from(JSON.stringify({ draws: [previous, previous] }))), /중복 회차/);
 });
 
+test('1253 opens Friday, accepts a delayed Saturday run, and closes at exactly 20:00 KST', async () => {
+  const c = await core;
+  const { latestClosedRound, predictionWindow } = await import('../assets/lotto-calendar.js');
+  const now = iso => new Date(`2026-12-${iso}Z`);
+  const previous = c.parseArchive(bytes).at(-1);
+  assert.equal(previous.round, 1252);
+  assert.equal(predictionWindow(now('03T23:59:59.999')), null);
+  assert.equal(predictionWindow(now('04T00:00:00')).round, 1253);
+  assert.equal(predictionWindow(now('05T10:59:59.999')).round, 1253);
+  assert.equal(predictionWindow(now('05T11:00:00')), null);
+  assert.equal(latestClosedRound(now('05T10:59:59.999')), 1252);
+  assert.equal(latestClosedRound(now('05T11:00:00')), 1253);
+  const friday = c.createPrediction(bytes, now('04T00:00:00'), previous, runId, { schema: 1 });
+  const saturday = c.createPrediction(bytes, now('05T08:35:00'), previous, runId, { schema: 1 });
+  assert.equal(friday.round, 1253);
+  assert.deepEqual(friday.strategies, saturday.strategies);
+  const status = { id: 123, creator: { login: 'github-actions[bot]' }, state: 'success',
+    context: c.statusContext(1253), description: `sha256:${friday.sha256}`,
+    target_url: `https://github.com/${c.REPO}/actions/runs/${runId}`, created_at: '2026-12-04T00:00:00Z' };
+  assert.equal(c.verifyStatus(friday, sha, status).round, 1253);
+  assert.throws(() => c.verifyStatus(friday, sha, { ...status, created_at: '2026-12-05T11:00:00Z' }), /확정 시각/);
+  assert.throws(() => c.createPrediction(bytes, now('06T02:00:00'), previous, runId), /확정 시간/);
+});
+
+test('the original 1250 prediction and receipt verify against the committed archive bytes', async () => {
+  const c = await core;
+  const repo = join(__dirname, '..');
+  const git = (...args) => execFileSync('git', args, { cwd: repo });
+  const record = JSON.parse(git('show', `HEAD:${c.predictionPath(1250)}`));
+  const receipt = JSON.parse(git('show', `HEAD:${c.receiptPath(1250)}`));
+  const frozen = git('show', `${receipt.commit}:data/draws.json`);
+  assert.equal(c.verifyPrediction(record, frozen).sha256, receipt.predictionSha256);
+  c.verifyReceipt(record, receipt);
+  assert.equal(c.scheduleFor(1252).opensUTC, '2026-11-28T09:00:00.000Z');
+});
+
+test('missing alert retries failure and skips subsequent delivery after saving success', async () => {
+  const { deliverMissingAlert } = await import('../scripts/live-predictions.mjs');
+  let health = { round: 1253, status: 'missing' };
+  let attempts = 0;
+  const send = async (round, status) => {
+    assert.equal(round, 1253);
+    assert.equal(status, 'missing');
+    attempts++;
+    if (attempts === 1) throw Error('temporary delivery failure');
+    return 86;
+  };
+  const save = updated => { health = updated; };
+  await assert.rejects(deliverMissingAlert(health, send, save), /temporary delivery failure/);
+  assert.equal(health.telegram, undefined);
+  await deliverMissingAlert(health, send, save);
+  await deliverMissingAlert(health, send, save);
+  await deliverMissingAlert({ round: 1252, status: 'missing' }, send, save);
+  assert.equal(attempts, 2);
+  assert.equal(health.telegram.messageId, 86);
+});
+
+test('Pages shows historical misses without counting them as evaluated predictions', async () => {
+  const { catalog } = await import('../scripts/build-live-index.mjs');
+  const { closedPredictionStatus } = await import('../scripts/live-predictions.mjs');
+  const repo = join(__dirname, '..');
+  const entries = catalog(repo).rounds;
+  for (const round of [1251, 1252]) {
+    const entry = entries.find(row => row.round === round);
+    assert.equal(closedPredictionStatus(round, repo), 'missing');
+    assert.equal(entry.state, 'missing');
+    assert.equal(entry.prediction, null);
+    assert.equal(entry.receipt, null);
+    assert.equal(entry.evaluation, null);
+    assert.match(entry.incident.workflow, /\/actions\/runs\/\d+$/);
+  }
+});
+
 test('predictions are create-only and checksums bind the generated numbers and original dataset bytes', async () => {
   const { c, record, archive } = await fixture();
   const { writeNew } = await import('../scripts/live-predictions.mjs');

@@ -5,9 +5,9 @@ import { forecastAt, generateForStrategy, GAMES_PER_DRAW, STRATEGIES, STRATEGY_V
 import { backtest } from '../assets/research-backtest.js';
 import { backtestEvidence, explainSelections } from '../assets/selection-evidence.js';
 import { scoreTickets } from '../assets/lotto-scoring.js';
-import { KST, roundOnSaturday, scheduleFor } from '../assets/lotto-calendar.js';
+import { KST, predictionWindow, scheduleFor } from '../assets/lotto-calendar.js';
 
-export { roundOnSaturday, scheduleFor } from '../assets/lotto-calendar.js';
+export { scheduleFor } from '../assets/lotto-calendar.js';
 export const REPO = 'jlpjj84-cyber/lotto-ai-lab';
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const digest = value => sha256(JSON.stringify(value));
@@ -47,8 +47,8 @@ export function sameDraw(left, right) {
 }
 
 export function createPrediction(bytes, now, officialLatest, runId, { schema = 2 } = {}) {
-  const when = roundOnSaturday(now);
-  assert(when && now >= new Date(when.opensUTC) && now < new Date(when.cutoffUTC), '토요일 18:00~20:00 KST에만 예측을 확정할 수 있습니다.');
+  const when = predictionWindow(now);
+  assert(when, '회차별 확정 시간(1252회까지 토요일 18:00, 1253회부터 금요일 09:00, 토요일 20:00 마감) 안에서만 예측을 생성할 수 있습니다.');
   assert(typeof runId === 'string' && /^[0-9]+$/.test(runId), 'GitHub Actions 실행 번호가 필요합니다.');
   const rows = parseArchive(bytes);
   const last = rows.at(-1);

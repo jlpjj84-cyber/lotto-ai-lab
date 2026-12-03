@@ -5,15 +5,16 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   createPrediction, evaluatePrediction, evaluationPath, parseArchive, predictionPath, receiptPath, REPO,
-  roundOnSaturday, scheduleFor, statusContext, verifyEvaluation, verifyPrediction, verifyStatus,
+  scheduleFor, statusContext, verifyEvaluation, verifyPrediction, verifyReceipt, verifyStatus,
 } from './live-core.mjs';
-import { EPOCH, KST, WEEK } from '../assets/lotto-calendar.js';
+import { EXTENDED_WINDOW_ROUND, latestClosedRound, predictionRound, predictionWindow } from '../assets/lotto-calendar.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const archivePath = 'data/draws.json';
 const now = () => new Date();
 const workflowPath = '.github/workflows/update.yml';
 const healthPath = 'data/live-health.json';
+export const roundHealthPath = round => `data/prediction-health/${round}.json`;
 const full = path => join(root, path);
 const json = path => JSON.parse(readFileSync(full(path), 'utf8'));
 const serialized = value => `${JSON.stringify(value, null, 2)}\n`;
@@ -28,10 +29,21 @@ export function writeNew(path, data) {
 function setHealth(mode, status, round, reason) {
   const data = existsSync(full(healthPath)) ? json(healthPath) : { schema: 1 };
   data[mode] = { status, round, reason, checkedAtUTC: now().toISOString(), workflow: runsUrl(process.env.GITHUB_RUN_ID) };
-  const temp = full(`${healthPath}.tmp`);
-  writeFileSync(temp, serialized(data));
-  renameSync(temp, full(healthPath));
+  writeHealth(healthPath, data);
+  if (mode === 'predict' && round >= EXTENDED_WINDOW_ROUND) {
+    const path = roundHealthPath(round);
+    const prior = existsSync(full(path)) ? json(path) : { schema: 1, round };
+    writeHealth(path, { ...prior, attempt: data[mode] });
+  }
   console.log(`[${mode}] ${status} ${round ?? ''} ${reason}`);
+}
+
+function writeHealth(path, data) {
+  const target = full(path);
+  mkdirSync(dirname(target), { recursive: true });
+  const temp = `${target}.tmp`;
+  writeFileSync(temp, serialized(data));
+  renameSync(temp, target);
 }
 
 function updateDrawArchive() {
@@ -129,21 +141,20 @@ async function checkEvidence(round, { attest = false } = {}) {
 }
 
 async function predict() {
-  const when = roundOnSaturday(now());
-  if (!when) {
-    const round = 1 + Math.floor((now().getTime() + KST - EPOCH) / WEEK);
-    if (!existsSync(full(receiptPath(round)))) setHealth('predict', 'late', round, '토요일 확정 시간이 지나 새 기록을 만들 수 없습니다.');
-    else console.log(`${round}회 예측 확인 기록이 있습니다.`);
+  const started = now();
+  const round = predictionRound(started);
+  const when = scheduleFor(round);
+  if (started < new Date(when.opensUTC)) {
+    setHealth('predict', 'early', round, '회차 확정 시간이 아직 시작되지 않았습니다.');
     return;
   }
-  const { round } = when;
   if (!existsSync(full(predictionPath(round)))) {
-    if (now().getTime() >= cutoff(when) || now() < new Date(when.opensUTC)) {
-      setHealth('predict', now().getTime() >= cutoff(when) ? 'late' : 'early', round, '토요일 18:00~20:00 KST 확정 시간 밖입니다.');
-      return;
-    }
+    assert(predictionWindow(started), '토요일 20:00 KST 마감이 지나 새 예측을 생성할 수 없습니다.');
     const latest = readOfficial().latest;
-    const record = createPrediction(readFileSync(full(archivePath)), now(), latest, process.env.GITHUB_RUN_ID);
+    const generated = now();
+    assert(predictionWindow(generated)?.round === round, '공식 자료 확인 중 회차 확정 시간이 끝났습니다.');
+    const record = createPrediction(readFileSync(full(archivePath)), generated, latest, process.env.GITHUB_RUN_ID);
+    assert(predictionWindow(now())?.round === round, '예측 계산 중 회차 확정 시간이 끝났습니다.');
     writeNew(full(predictionPath(round)), record);
     push([predictionPath(round)], `data: freeze pre-draw prediction ${round}`);
   }
@@ -152,6 +163,83 @@ async function predict() {
   setHealth('predict', receipt ? 'confirmed' : 'unconfirmed', round,
     receipt ? '마감 전 GitHub 커밋 확인 완료' : '마감 전 GitHub 확정 기록 없음');
   if (!receipt) process.exitCode = 1;
+}
+
+export function closedPredictionStatus(round, cwd = root) {
+  const file = path => join(cwd, path);
+  if (!existsSync(file(predictionPath(round)))) return 'missing';
+  if (!existsSync(file(receiptPath(round)))) return 'unconfirmed';
+  try {
+    const { record, sha } = commitEvidence(round, cwd);
+    const receipt = JSON.parse(readFileSync(file(receiptPath(round)), 'utf8'));
+    verifyReceipt(record, receipt);
+    assert.equal(receipt.commit, sha);
+    return 'confirmed';
+  } catch (error) {
+    console.error(`${round}회 확정 증빙 검증 실패: ${error.message}`);
+    return 'invalid';
+  }
+}
+
+function auditPredictions() {
+  const checked = now();
+  const latest = latestClosedRound(checked);
+  for (let round = EXTENDED_WINDOW_ROUND; round <= latest; round++) {
+    const path = roundHealthPath(round);
+    const prior = existsSync(full(path)) ? json(path) : { schema: 1, round };
+    if (prior.status === 'confirmed' && round < latest) continue;
+    const status = closedPredictionStatus(round);
+    if (status !== prior.status) {
+      writeHealth(path, { ...prior, status, checkedAtUTC: checked.toISOString(), workflow: runsUrl(process.env.GITHUB_RUN_ID) });
+    }
+    if (status !== 'confirmed' && (round === latest || status !== prior.status)) {
+      console.error(`${round}회 마감 전 확정 예측 없음 (${status})`);
+      process.exitCode = 1;
+    }
+  }
+}
+
+export async function deliverMissingAlert(health, send, save) {
+  if (health.round < EXTENDED_WINDOW_ROUND || health.telegram ||
+      !['missing', 'unconfirmed', 'invalid'].includes(health.status)) return;
+  const messageId = await send(health.round, health.status);
+  assert(Number.isSafeInteger(messageId) && messageId > 0, '텔레그램 발송 확인 실패');
+  save({ ...health, telegram: { messageId, sentAtUTC: now().toISOString() } });
+}
+
+async function sendTelegram(round, status) {
+  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
+  assert(token && chat, '텔레그램 발송 설정이 필요합니다.');
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error',
+      signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({ chat_id: chat, text: `Lotto AI Lab: ${round}회 마감 전 확정 예측 없음 (${status})\n${runsUrl(process.env.GITHUB_RUN_ID)}`,
+        link_preview_options: { is_disabled: true } }),
+    });
+    const data = response.ok ? await response.json() : null;
+    assert(data?.ok === true);
+    return data.result?.message_id;
+  } catch {
+    throw Error('텔레그램 발송 요청을 확인하지 못했습니다.');
+  }
+}
+
+async function notifyMissing() {
+  for (const round of listRounds('prediction-health')) {
+    const path = roundHealthPath(round);
+    try {
+      await deliverMissingAlert(json(path), sendTelegram, updated => {
+        writeHealth(path, updated);
+        push([path], `data: record missing prediction alert ${round}`);
+      });
+    } catch (error) {
+      console.error(`${round}회 알림 실패: ${error.message}`);
+      // Stop if a delivery marker could not be persisted. Never resend it in this run.
+      if (json(path).telegram) throw error;
+      process.exitCode = 1;
+    }
+  }
 }
 
 export function listRounds(directory, cwd = root) {
@@ -226,17 +314,24 @@ async function evaluate() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const mode = process.argv[2];
-  assert(['predict', 'evaluate'].includes(mode) && process.env.GITHUB_ACTIONS === 'true' && process.env.GITHUB_REPOSITORY === REPO &&
+  assert(['predict', 'evaluate', 'audit', 'notify'].includes(mode) && process.env.GITHUB_ACTIONS === 'true' && process.env.GITHUB_REPOSITORY === REPO &&
     process.env.GITHUB_REF === 'refs/heads/main' && /^[0-9]+$/.test(process.env.GITHUB_RUN_ID || '') && process.env.GH_TOKEN,
     '실전 기록은 대상 저장소의 main GitHub Actions에서만 처리합니다.');
   try {
     if (mode === 'predict') await predict();
+    else if (mode === 'audit') auditPredictions();
+    else if (mode === 'notify') await notifyMissing();
     else {
       updateDrawArchive();
       await evaluate();
     }
   } catch (error) {
-    setHealth(mode, 'error', mode === 'predict' ? roundOnSaturday(now())?.round ?? null : null, error.message);
+    if (mode === 'predict') {
+      const checked = now();
+      const round = predictionRound(checked);
+      const late = checked.getTime() >= cutoff(scheduleFor(round)) && !existsSync(full(predictionPath(round)));
+      setHealth(mode, late ? 'late' : 'error', round, error.message);
+    } else if (mode === 'evaluate') setHealth(mode, 'error', null, error.message);
     console.error(error.message);
     process.exitCode = 1;
   }
