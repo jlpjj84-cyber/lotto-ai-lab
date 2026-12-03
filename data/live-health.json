@@ -4,8 +4,8 @@
     "status": "idle",
     "round": 1250,
     "reason": "평가할 새 확정 예측이 없습니다.",
-    "checkedAtUTC": "2026-11-29T07:30:05.413Z",
-    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/46238222621"
+    "checkedAtUTC": "2026-12-03T10:28:32.440Z",
+    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/47086297980"
   },
   "predict": {
     "status": "late",
