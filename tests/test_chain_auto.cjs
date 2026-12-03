@@ -26,6 +26,22 @@ test('all published draws feed the next recommendation and the user catalog has 
   assert.deepEqual(forecastAt(rows.filter(r => r.round < 1250), 1250), original.strategies.map(s => s.games));
 });
 
+test('direct recommendation displays the exact five evidence lines only while current', async () => {
+  const r = await result;
+  const { currentChainRecommendation } = await import('../assets/chain-auto-report.js');
+  const snapshot = { data: { last: 1251 }, result: r };
+  const before = Date.parse(r.recommendation.cutoffUTC) - 1;
+  const recommendation = currentChainRecommendation(snapshot, before);
+  assert.equal(recommendation.round, 1252);
+  assert.deepEqual(recommendation.lines, r.recommendation.lines);
+  assert.notEqual(recommendation.lines, r.recommendation.lines);
+  assert.equal(currentChainRecommendation(snapshot, before + 1), null);
+  assert.equal(currentChainRecommendation({ ...snapshot, result: { ...r,
+    recommendation: { ...r.recommendation, unavailable: true } } }, before), null);
+  assert.equal(currentChainRecommendation({ ...snapshot, result: { ...r, analysisState: 'failed' } }, before), null);
+  assert.equal(currentChainRecommendation(null, before), null);
+});
+
 test('automatic discovery covers transitions, mixed temporal gaps and simultaneous-number conditions', async () => {
   const r = await result;
   assert.ok(r.model.candidates.some(p => p.context.stages.length === 1 && p.context.stages[0].length === 1));

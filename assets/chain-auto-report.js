@@ -6,6 +6,18 @@ const pct = n => `${(n * 100).toFixed(2)}%`;
 const fixed = n => Number.isFinite(n) ? n.toFixed(4) : '검증 대기';
 const stateText = validation => `${validation.status} · 순차 평가 ${validation.n}회/각 ${validation.games}게임 · 실험 ${fixed(validation.experimentalMean)}개 / 균등 무작위 ${fixed(validation.baselineMean)}개 · 차이 ${fixed(validation.difference)}개`;
 
+// Display only the exact current evidence recommendation; never substitute
+// control tickets or present a past round as a current recommendation.
+export function currentChainRecommendation(snapshot, now = Date.now()) {
+  const r = snapshot?.result;
+  if (!r || r.analysisState === 'failed' || r.recommendation?.unavailable ||
+      !Number.isFinite(Date.parse(r.recommendation?.cutoffUTC)) ||
+      now >= Date.parse(r.recommendation.cutoffUTC) ||
+      !Array.isArray(r.recommendation.lines) || r.recommendation.lines.length !== 5) return null;
+  return { round: r.model.target, through: snapshot.data.last,
+    lines: r.recommendation.lines.map(line => [...line]), validation: r.validation.status };
+}
+
 export function chainNumberReason(record, game, number) {
   if (record.research?.model?.scores) return rankedNumberReason(record, game, number);
   const r = record.research, decision = r.trace[game].decisions.find(d => d.number === number);

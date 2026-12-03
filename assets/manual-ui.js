@@ -145,7 +145,9 @@ async function generate() {
   finally { button.disabled = false; }
 }
 
-$('manualStrategy').innerHTML = STRATEGIES.map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
+// Keep the full registry for reading historical records, but the automatic
+// chain recommendation is displayed directly rather than manually generated.
+$('manualStrategy').innerHTML = STRATEGIES.filter(([id]) => id !== AUTO_CHAIN_ID).map(([id, label]) => `<option value="${id}">${label}</option>`).join('');
 $('manualStrategy').value = 'spread';
 $('manualGenerate').addEventListener('click', generate);
 $('manualGenHistory').addEventListener('click', async event => {
