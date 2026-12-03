@@ -2,8 +2,10 @@ name: Lotto results — update verified draw data
 
 on:
   schedule:
-    # Saturday 18:00 KST (09:00 UTC), before the 20:00 KST evidence cutoff.
-    - cron: '0 9 * * 6'
+    # Friday 09:17 and 18:17 KST, Saturday 09:17 KST.
+    - cron: '17 0 * * 5'
+    - cron: '17 9 * * 5'
+    - cron: '17 0 * * 6'
     # Saturday 21:00 KST primary update, 22:20 KST retry, Sunday 09:20 KST recheck
     - cron: '0 12 * * 6'
     - cron: '20 13 * * 6'
@@ -39,6 +41,7 @@ on:
       - 'scripts/build_pages.py'
       - 'tests/**'
       - 'data/draws.json'
+      - 'data/prediction-health/**'
       - '.github/workflows/update.yml'
 
 permissions:
@@ -56,7 +59,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      LOTTO_MODE: ${{ (github.event.schedule == '0 9 * * 6' || inputs.mode == 'predict') && 'predict' || 'update-evaluate' }}
+      LOTTO_MODE: ${{ (github.event.schedule == '17 0 * * 5' || github.event.schedule == '17 9 * * 5' || github.event.schedule == '17 0 * * 6' || inputs.mode == 'predict') && 'predict' || 'update-evaluate' }}
+    outputs:
+      processing_failed: ${{ (steps.live.outcome == 'failure' || steps.audit.outcome == 'failure' || steps.notify.outcome == 'failure') && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +97,13 @@ jobs:
           else
             node scripts/live-predictions.mjs evaluate
           fi
+      - name: Check closed rounds for missing pre-draw evidence
+        id: audit
+        if: env.LOTTO_MODE == 'update-evaluate'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/live-predictions.mjs audit
       - name: Refresh automatic chain research from the current confirmed archive
         id: chain_auto
         continue-on-error: true
@@ -99,7 +111,7 @@ jobs:
       - name: Commit archive, receipts, evaluation results and health
         run: |
           git add data/draws.json
-          for path in data/prediction-receipts data/evaluations data/evaluation-revisions data/live-health.json; do
+          for path in data/prediction-receipts data/evaluations data/evaluation-revisions data/live-health.json data/prediction-health; do
             if [[ -e "$path" ]]; then git add -- "$path"; fi
           done
           for path in data/chain-auto/latest.json data/chain-auto/health.json data/chain-auto/snapshots/*.json; do
@@ -108,9 +120,15 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'data: archive lotto results and live evaluation'
           git push
-      - name: Report live processing issue
-        if: steps.live.outcome == 'failure'
-        run: echo '::warning::Live prediction verification did not complete. See the live processing log and health record.'
+      - name: Notify Telegram about missing pre-draw evidence
+        id: notify
+        if: env.LOTTO_MODE == 'update-evaluate'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/live-predictions.mjs notify
       - name: Report automatic chain research issue
         if: steps.chain_auto.outcome == 'failure'
         run: echo '::warning::Automatic chain research failed. Previous report and immutable snapshots were preserved; see data/chain-auto/health.json.'
@@ -143,3 +161,14 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  report:
+    name: Report prediction or results processing failure
+    needs: [update, deploy]
+    if: ${{ always() && !cancelled() && needs.update.outputs.processing_failed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo '::error::Live processing failed. See prediction-health and the processing and notification logs.'
+          exit 1

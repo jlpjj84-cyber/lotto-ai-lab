@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluationPath, parseArchive, predictionPath, receiptPath, scheduleFor, verifyEvaluation, verifyReceipt } from './live-core.mjs';
-import { commitEvidence, listRounds } from './live-predictions.mjs';
+import { commitEvidence, listRounds, roundHealthPath } from './live-predictions.mjs';
 import { summarizeLive } from '../assets/live-summary.js';
 
 function verifyCommit(round, record, receipt, root) {
@@ -18,8 +18,20 @@ export function catalog(root = fileURLToPath(new URL('../', import.meta.url))) {
   const draws = parseArchive(readFileSync(file('data/draws.json')));
   const byRound = new Map(draws.map(row => [row.round, row]));
   const rounds = [];
-  for (const round of listRounds('predictions', root)) {
+  const predictions = new Set(listRounds('predictions', root));
+  const audited = listRounds('prediction-health', root);
+  const candidates = new Set([...predictions, ...audited]);
+  for (const round of [...candidates].sort((a, b) => a - b)) {
     const entry = { round, date: scheduleFor(round).date, state: 'unconfirmed', prediction: null, receipt: null, evaluation: null };
+    const path = roundHealthPath(round);
+    const health = existsSync(file(path)) ? read(path) : null;
+    if (!predictions.has(round)) {
+      if (health?.status === 'missing') {
+        const { reason, workflow } = health.attempt ?? health;
+        rounds.push({ ...entry, state: 'missing', incident: { reason, workflow } });
+      }
+      continue;
+    }
     try {
       const record = read(predictionPath(round));
       assert.equal(record.round, round, '예측 회차와 파일명이 다릅니다.');

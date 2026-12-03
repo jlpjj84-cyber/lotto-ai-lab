@@ -1,7 +1,7 @@
 import { STRATEGIES } from './lotto-strategies.js';
 import { MIN_LIVE_ROUNDS } from './live-summary.js';
 import { recommendationHTML } from './recommendation-report.js';
-import { EPOCH, KST, scheduleFor, WEEK } from './lotto-calendar.js';
+import { KST, latestClosedRound, predictionRound, scheduleFor } from './lotto-calendar.js';
 
 const $ = id => document.getElementById(id);
 const names = new Map(STRATEGIES);
@@ -35,18 +35,16 @@ async function fetchJSON(path, signal) {
 }
 
 function targetRound(latest = catalog.latestDrawRound) {
-  const next = latest + 1;
-  const lastCutoff = Date.parse(`${drawDate(latest)}T11:00:00Z`);
-  const day = new Date(Date.now() + KST).toISOString().slice(0, 10);
-  // Keep this week's draw visible on draw day after the result is published.
-  const calendarRound = 1 + Math.floor((Date.parse(day) - EPOCH) / WEEK);
-  return day === drawDate(latest) && Date.now() >= lastCutoff ? latest : Math.max(next, calendarRound);
+  const now = new Date();
+  const day = new Date(now.getTime() + KST).toISOString().slice(0, 10);
+  return day === drawDate(latest) ? latest : Math.max(latest + 1, predictionRound(now));
 }
 
 function displayState(round, record) {
   const date = drawDate(round);
   const cutoff = Date.parse(`${date}T11:00:00Z`);
   const publish = Date.parse(`${date}T11:35:00Z`);
+  if (record?.state === 'missing') return '누락 · 사전 예측 파일 없음';
   if (record?.state === 'invalid') return '무효 · 검증 실패';
   if (record?.state === 'evaluated') return '평가 완료';
   if (record?.state === 'confirmed') return Date.now() >= publish ? '결과 대기' : '확정';
@@ -61,8 +59,7 @@ function healthLine() {
   for (const [key, label] of [['predict', '예측'], ['evaluate', '평가']]) {
     if (health[key]) pieces.push(`${label} ${health[key].round ?? ''} ${health[key].reason} (${kst(health[key].checkedAtUTC)})`);
   }
-  const kstDay = new Date(Date.now() + KST).toISOString().slice(0, 10);
-  const expected = 1 + Math.floor((Date.parse(kstDay) - EPOCH) / WEEK);
+  const expected = latestClosedRound(new Date());
   if (expected > catalog.latestDrawRound && Date.now() > Date.parse(`${drawDate(expected)}T13:20:00Z`)) {
     pieces.push(`${expected}회 추첨 자료 미반영`);
   }
@@ -77,12 +74,16 @@ function showTarget() {
   const receipt = detail?.receipt;
   const prediction = detail?.prediction;
   $('liveCurrent').innerHTML = receipt && prediction ? roundDetail(detail, 'current') :
-    '<p class="research-help">토요일 18:00 KST에 생성합니다. 20:00 KST 전에 GitHub 확정이 확인된 기록만 평가합니다.</p>';
+    '<p class="research-help">1253회부터 금요일 09:00 KST에 확정 창이 열립니다. 토요일 20:00 KST 전에 GitHub가 확정한 기록만 평가합니다.</p>';
 }
 
 function roundDetail(row, prefix) {
   const { prediction, receipt, evaluation } = row;
-  if (!prediction || !receipt) return '<p class="research-help">확인된 조합이 없습니다.</p>';
+  if (!prediction || !receipt) {
+    const incident = row.incident;
+    return `<p class="research-help">${escape(incident?.reason || '확인된 조합이 없습니다.')}` +
+      `${validRunLink(incident?.workflow) ? ` · ${asLink(incident.workflow, 'GitHub 실행 기록')}` : ''}</p>`;
+  }
   const draw = evaluation?.official || archived.get(row.round);
   const metadata = `<p class="research-help">생성 ${kst(prediction.generatedAtUTC)} · GitHub 확정 ${kst(receipt.confirmedAtUTC)} · ` +
     `확정 입력 ${prediction.history.first}~${prediction.latestFinalRound}회 · 시드 ${prediction.settings.seed} · SHA-256 ${escape(prediction.dataSha256)}</p>` +
