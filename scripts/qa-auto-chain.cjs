@@ -37,35 +37,28 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       const initial = await page.evaluate(() => ({ source: window.qaService.getState().source, record: window.qaService.getState().record,
         purchase: localStorage.getItem('lotto_lab_v3_private_records') }));
       assert.equal(initial.source, mode === 'failure' ? 'fallback' : mode);
-      assert.equal(await page.locator('[data-auto-chain="overview"] .recommendation-game').count(), 5);
-      assert.equal(await page.locator('#manualStrategy option').count(), 10);
+      assert.equal(await page.locator('[data-auto-chain="overview"] [data-auto-recommended-line]').count(), mode === 'failure' ? 0 : 5);
+      assert.equal(await page.locator('[data-auto-chain="generator"] [data-auto-recommended-line]').count(), mode === 'failure' ? 0 : 5);
+      assert.equal(await page.locator('#manualStrategy option').count(), 9);
       assert.equal(initial.record.result.model.target, 1252);
       if (mode !== 'failure') {
         assert.equal(initial.record.result.validation.n, 251);
         assert.equal(initial.record.result.model.scores.length, 45);
         assert.ok(initial.record.result.recommendation.trace.every(t => t.method === 'ranked' && t.decisions.length === 6 && t.shared === false));
-        await page.locator('[data-auto-chain="overview"] [data-score-table] > summary').click();
-        assert.equal(await page.locator('[data-auto-chain="overview"] [data-score-table] tbody tr').count(), 45);
-        await page.locator('[data-auto-chain="overview"] [data-auto-mode]').selectOption('control');
-        assert.ok((await page.locator('[data-auto-chain="overview"] .recommendation-game h3').allTextContents()).every(t => t.includes('무작위 대조군')));
-        await page.locator('[data-auto-chain="overview"] [data-auto-mode]').selectOption('evidence');
-        assert.ok((await page.locator('[data-auto-chain="overview"] .recommendation-game h3').allTextContents()).every(t => t.includes('분석 점수 순위')));
-        await page.locator('[data-auto-chain="overview"] .recommendation-detail').first().locator('summary').click();
-        assert.equal(await page.locator('[data-auto-chain="overview"] .recommendation-detail').first().locator('tbody tr').count(), 6);
-        await page.locator('[data-auto-chain="overview"] [data-auto-generator]').click();
-        assert.equal(await page.locator('#manualStrategy').inputValue(), 'chain-experiment');
-        await page.locator('#manualGenerate').click();
-        await page.locator('#manualGenStatus').getByText('생성 기록에 저장했습니다.').waitFor();
-        assert.equal(await page.locator('#manualGenOutput .recommendation-game').count(), 5);
-        await page.locator('#manualCopyReport').click();
-        assert.match(await page.evaluate(() => navigator.clipboard.readText()), /10번째 연쇄 패턴 기반 실험 추천/);
-        await page.locator('#manualChainMode').selectOption('control');
-        await page.locator('#manualGenerate').click();
-        await page.locator('#manualGenStatus').getByText('생성 기록에 저장했습니다.').waitFor();
-        assert.ok((await page.locator('#manualGenOutput .recommendation-game h3').allTextContents()).every(t => t.includes('무작위 대조군')));
-        await page.locator('[data-tab="archive"]').click();
-        await page.locator('#archiveRecommendations').getByText(/연쇄 패턴 기반 실험 추천.*SHA-256 일치/).first().waitFor();
-        await page.locator('[data-tab="chains"]').click();
+        const savedBefore = await page.evaluate(() => localStorage.getItem('lotto_lab_v41_generated_records'));
+        await page.locator('[data-auto-chain="overview"] [data-auto-copy]').click();
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), initial.record.result.recommendation.lines.map(line => line.join(' ')).join('\n'));
+        await page.locator('[data-auto-chain="overview"] [data-auto-lab]').click();
+        await page.locator('[data-auto-chain="lab"] [data-score-table] > summary').click();
+        assert.equal(await page.locator('[data-auto-chain="lab"] [data-score-table] tbody tr').count(), 45);
+        await page.locator('[data-auto-chain="lab"] [data-auto-mode]').selectOption('control');
+        assert.ok((await page.locator('[data-auto-chain="lab"] .recommendation-game h3').allTextContents()).every(t => t.includes('무작위 대조군')));
+        assert.equal(await page.locator('[data-auto-chain="overview"] [data-auto-recommended-line]').count(), 5);
+        await page.locator('[data-auto-chain="lab"] [data-auto-mode]').selectOption('evidence');
+        assert.ok((await page.locator('[data-auto-chain="lab"] .recommendation-game h3').allTextContents()).every(t => t.includes('분석 점수 순위')));
+        await page.locator('[data-auto-chain="lab"] .recommendation-detail').first().locator('summary').click();
+        assert.equal(await page.locator('[data-auto-chain="lab"] .recommendation-detail').first().locator('tbody tr').count(), 6);
+        assert.equal(await page.evaluate(() => localStorage.getItem('lotto_lab_v41_generated_records')), savedBefore);
         await page.locator('.chain-advanced > summary').click();
         await page.locator('#chainRun').click();
         await page.locator('#chainPatterns tbody tr').first().waitFor();
@@ -95,7 +88,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       await page.locator('[data-tab="chains"]').click();
       await page.screenshot({ path: path.resolve(__dirname, `../.test-tmp/auto-chain-${width}.png`), fullPage: true });
       assert.deepEqual(errors, []); assert.deepEqual(failures, []);
-      console.log(JSON.stringify({ width, mode, elapsedMs: elapsed, automatic: true, noManualInput: true, strategies: 10, preservedPurchases: true, errors }));
+      console.log(JSON.stringify({ width, mode, elapsedMs: elapsed, automatic: true, noManualInput: true, manualStrategies: 9, directRecommendation: true, preservedPurchases: true, errors }));
       await context.close();
     }
   } finally { await browser?.close(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
