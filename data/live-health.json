@@ -8,10 +8,10 @@
     "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/47096713520"
   },
   "predict": {
-    "status": "late",
-    "round": 1252,
-    "reason": "토요일 확정 시간이 지나 새 기록을 만들 수 없습니다.",
-    "checkedAtUTC": "2026-11-28T17:18:27.014Z",
-    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/46169725468"
+    "status": "confirmed",
+    "round": 1253,
+    "reason": "마감 전 GitHub 커밋 확인 완료",
+    "checkedAtUTC": "2026-12-04T13:27:18.802Z",
+    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/47343807950"
   }
 }
