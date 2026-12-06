@@ -165,10 +165,10 @@ jobs:
   report:
     name: Report prediction or results processing failure
     needs: [update, deploy]
-    if: ${{ always() && !cancelled() && needs.update.outputs.processing_failed == 'true' }}
+    if: ${{ always() && !cancelled() && (needs.update.result == 'failure' || needs.update.outputs.processing_failed == 'true') }}
     runs-on: ubuntu-latest
     permissions: {}
     steps:
       - run: |
-          echo '::error::Live processing failed. See prediction-health and the processing and notification logs.'
+          echo '::error::Update job or live processing failed. See regression, prediction-health, processing and notification logs.'
           exit 1
