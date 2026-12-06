@@ -57,7 +57,10 @@ test('1253 opens Friday, accepts a delayed Saturday run, and closes at exactly 2
   const c = await core;
   const { latestClosedRound, predictionWindow } = await import('../assets/lotto-calendar.js');
   const now = iso => new Date(`2026-12-${iso}Z`);
-  const previous = c.parseArchive(bytes).at(-1);
+  // Replay only the information available before the target draw, even after the live archive advances.
+  const rows = c.parseArchive(bytes).filter(row => row.round < 1253);
+  const archive = Buffer.from(JSON.stringify({ draws: rows }));
+  const previous = rows.at(-1);
   assert.equal(previous.round, 1252);
   assert.equal(predictionWindow(now('03T23:59:59.999')), null);
   assert.equal(predictionWindow(now('04T00:00:00')).round, 1253);
@@ -65,16 +68,24 @@ test('1253 opens Friday, accepts a delayed Saturday run, and closes at exactly 2
   assert.equal(predictionWindow(now('05T11:00:00')), null);
   assert.equal(latestClosedRound(now('05T10:59:59.999')), 1252);
   assert.equal(latestClosedRound(now('05T11:00:00')), 1253);
-  const friday = c.createPrediction(bytes, now('04T00:00:00'), previous, runId, { schema: 1 });
-  const saturday = c.createPrediction(bytes, now('05T08:35:00'), previous, runId, { schema: 1 });
+  const friday = c.createPrediction(archive, now('04T00:00:00'), previous, runId, { schema: 1 });
+  const saturday = c.createPrediction(archive, now('05T08:35:00'), previous, runId, { schema: 1 });
   assert.equal(friday.round, 1253);
   assert.deepEqual(friday.strategies, saturday.strategies);
+  // A target draw appended to the archive must remain excluded from historical replay.
+  const advanced = Buffer.from(JSON.stringify({ draws: [...rows, { ...previous, round: 1253, date: '2026-12-05' }] }));
+  const advancedRows = c.parseArchive(advanced);
+  const replay = Buffer.from(JSON.stringify({ draws: advancedRows.filter(row => row.round < 1253) }));
+  assert.equal(advancedRows.at(-1).round, 1253);
+  assert.deepEqual(replay, archive);
+  assert.deepEqual(c.createPrediction(replay, now('04T00:00:00'), previous, runId, { schema: 1 }), friday);
+  assert.throws(() => c.createPrediction(advanced, now('04T00:00:00'), advancedRows.at(-1), runId, { schema: 1 }), /최신 확정/);
   const status = { id: 123, creator: { login: 'github-actions[bot]' }, state: 'success',
     context: c.statusContext(1253), description: `sha256:${friday.sha256}`,
     target_url: `https://github.com/${c.REPO}/actions/runs/${runId}`, created_at: '2026-12-04T00:00:00Z' };
   assert.equal(c.verifyStatus(friday, sha, status).round, 1253);
   assert.throws(() => c.verifyStatus(friday, sha, { ...status, created_at: '2026-12-05T11:00:00Z' }), /확정 시각/);
-  assert.throws(() => c.createPrediction(bytes, now('06T02:00:00'), previous, runId), /확정 시간/);
+  assert.throws(() => c.createPrediction(archive, now('06T02:00:00'), previous, runId), /확정 시간/);
 });
 
 test('the original 1250 prediction and receipt verify against the committed archive bytes', async () => {
