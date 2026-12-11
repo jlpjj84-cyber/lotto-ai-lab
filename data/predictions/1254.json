@@ -1,0 +1,5482 @@
+{
+  "schema": 2,
+  "round": 1254,
+  "drawDate": "2026-12-12",
+  "cutoffUTC": "2026-12-12T11:00:00.000Z",
+  "runId": "48808605581",
+  "generatedAtUTC": "2026-12-11T15:01:15.008Z",
+  "generatedAtKST": "2026-12-12T00:01:15.008+09:00",
+  "latestFinalRound": 1253,
+  "history": {
+    "first": 1,
+    "last": 1253,
+    "count": 1253
+  },
+  "dataSha256": "f8db028b5650d970a87f1f603d377a3f680bd76580c8e786ae5c9d8ffdeb2386",
+  "settings": {
+    "seed": 645,
+    "gamesPerStrategy": 5,
+    "sharedFifthGame": true,
+    "version": "4.0.0"
+  },
+  "strategies": [
+    {
+      "id": "all-hot",
+      "version": "4.0.0",
+      "games": [
+        [
+          2,
+          4,
+          13,
+          23,
+          42,
+          45
+        ],
+        [
+          3,
+          5,
+          8,
+          15,
+          18,
+          21
+        ],
+        [
+          7,
+          12,
+          22,
+          29,
+          30,
+          36
+        ],
+        [
+          6,
+          9,
+          10,
+          14,
+          28,
+          38
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 45,
+                  "pool": 45,
+                  "count": 177,
+                  "weight": 32041,
+                  "total": 1291110
+                },
+                {
+                  "number": 13,
+                  "pool": 44,
+                  "count": 184,
+                  "weight": 34596,
+                  "total": 1259069
+                },
+                {
+                  "number": 23,
+                  "pool": 43,
+                  "count": 152,
+                  "weight": 23716,
+                  "total": 1224473
+                },
+                {
+                  "number": 2,
+                  "pool": 42,
+                  "count": 158,
+                  "weight": 25600,
+                  "total": 1200757
+                },
+                {
+                  "number": 42,
+                  "pool": 41,
+                  "count": 161,
+                  "weight": 26569,
+                  "total": 1175157
+                },
+                {
+                  "number": 4,
+                  "pool": 40,
+                  "count": 164,
+                  "weight": 27556,
+                  "total": 1148588
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 129,
+              "odd": 3,
+              "bands": [
+                2,
+                1,
+                1,
+                0,
+                2
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 4,
+                "recent": 6,
+                "earlier": 158,
+                "gap": 8,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 23,
+                "recent": 8,
+                "earlier": 144,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 45,
+                "recent": 7,
+                "earlier": 170,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 39,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 15,
+                  "pool": 39,
+                  "count": 170,
+                  "weight": 29584,
+                  "total": 1121032
+                },
+                {
+                  "number": 3,
+                  "pool": 38,
+                  "count": 172,
+                  "weight": 30276,
+                  "total": 1091448
+                },
+                {
+                  "number": 21,
+                  "pool": 37,
+                  "count": 168,
+                  "weight": 28900,
+                  "total": 1061172
+                },
+                {
+                  "number": 8,
+                  "pool": 36,
+                  "count": 159,
+                  "weight": 25921,
+                  "total": 1032272
+                },
+                {
+                  "number": 5,
+                  "pool": 35,
+                  "count": 155,
+                  "weight": 24649,
+                  "total": 1006351
+                },
+                {
+                  "number": 18,
+                  "pool": 34,
+                  "count": 183,
+                  "weight": 34225,
+                  "total": 981702
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 70,
+              "odd": 4,
+              "bands": [
+                3,
+                2,
+                1,
+                0,
+                0
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 3,
+                "recent": 4,
+                "earlier": 168,
+                "gap": 23,
+                "gapCensored": false
+              },
+              {
+                "number": 5,
+                "recent": 4,
+                "earlier": 151,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 8,
+                "recent": 6,
+                "earlier": 153,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 15,
+                "recent": 8,
+                "earlier": 162,
+                "gap": 18,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 21,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 6,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 33,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 12,
+                  "pool": 33,
+                  "count": 181,
+                  "weight": 33489,
+                  "total": 947477
+                },
+                {
+                  "number": 22,
+                  "pool": 32,
+                  "count": 148,
+                  "weight": 22500,
+                  "total": 913988
+                },
+                {
+                  "number": 30,
+                  "pool": 31,
+                  "count": 158,
+                  "weight": 25600,
+                  "total": 891488
+                },
+                {
+                  "number": 29,
+                  "pool": 30,
+                  "count": 157,
+                  "weight": 25281,
+                  "total": 865888
+                },
+                {
+                  "number": 7,
+                  "pool": 29,
+                  "count": 171,
+                  "weight": 29929,
+                  "total": 840607
+                },
+                {
+                  "number": 36,
+                  "pool": 28,
+                  "count": 166,
+                  "weight": 28224,
+                  "total": 810678
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 136,
+              "odd": 2,
+              "bands": [
+                1,
+                1,
+                3,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  29,
+                  30
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 7,
+                "recent": 4,
+                "earlier": 167,
+                "gap": 12,
+                "gapCensored": false
+              },
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 30,
+                "recent": 5,
+                "earlier": 153,
+                "gap": 25,
+                "gapCensored": false
+              },
+              {
+                "number": 36,
+                "recent": 6,
+                "earlier": 160,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 27,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 6,
+                  "pool": 27,
+                  "count": 167,
+                  "weight": 28561,
+                  "total": 782454
+                },
+                {
+                  "number": 10,
+                  "pool": 26,
+                  "count": 163,
+                  "weight": 27225,
+                  "total": 753893
+                },
+                {
+                  "number": 28,
+                  "pool": 25,
+                  "count": 161,
+                  "weight": 26569,
+                  "total": 726668
+                },
+                {
+                  "number": 9,
+                  "pool": 24,
+                  "count": 138,
+                  "weight": 19600,
+                  "total": 700099
+                },
+                {
+                  "number": 14,
+                  "pool": 23,
+                  "count": 174,
+                  "weight": 30976,
+                  "total": 680499
+                },
+                {
+                  "number": 38,
+                  "pool": 22,
+                  "count": 175,
+                  "weight": 31329,
+                  "total": 649523
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 105,
+              "odd": 1,
+              "bands": [
+                3,
+                1,
+                1,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  9,
+                  10
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 3
+            },
+            "reference": [
+              {
+                "number": 6,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 9,
+                "recent": 6,
+                "earlier": 132,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 10,
+                "recent": 6,
+                "earlier": 157,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 14,
+                "recent": 5,
+                "earlier": 169,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 38,
+                "recent": 11,
+                "earlier": 164,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.7810276679841898,
+            "theoreticalDelta": -0.018972332015810278,
+            "pairedDelta": -0.018972332015810278,
+            "adjusted": 1,
+            "interval": [
+              0.7438735177865612,
+              0.8173913043478261
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "hot-30",
+      "version": "4.0.0",
+      "games": [
+        [
+          6,
+          12,
+          13,
+          18,
+          24,
+          28
+        ],
+        [
+          9,
+          11,
+          25,
+          27,
+          29,
+          37
+        ],
+        [
+          19,
+          20,
+          22,
+          38,
+          42,
+          44
+        ],
+        [
+          2,
+          8,
+          16,
+          23,
+          31,
+          45
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 28,
+                  "pool": 45,
+                  "count": 6,
+                  "weight": 64,
+                  "total": 1766
+                },
+                {
+                  "number": 13,
+                  "pool": 44,
+                  "count": 8,
+                  "weight": 100,
+                  "total": 1702
+                },
+                {
+                  "number": 6,
+                  "pool": 43,
+                  "count": 3,
+                  "weight": 25,
+                  "total": 1602
+                },
+                {
+                  "number": 18,
+                  "pool": 42,
+                  "count": 9,
+                  "weight": 121,
+                  "total": 1577
+                },
+                {
+                  "number": 12,
+                  "pool": 41,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 1456
+                },
+                {
+                  "number": 24,
+                  "pool": 40,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 1420
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 101,
+              "odd": 1,
+              "bands": [
+                1,
+                3,
+                2,
+                0,
+                0
+              ],
+              "runs": [
+                [
+                  12,
+                  13
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 6,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 24,
+                "recent": 7,
+                "earlier": 162,
+                "gap": 7,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 39,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 9,
+                  "pool": 39,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 1371
+                },
+                {
+                  "number": 37,
+                  "pool": 38,
+                  "count": 3,
+                  "weight": 25,
+                  "total": 1322
+                },
+                {
+                  "number": 29,
+                  "pool": 37,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 1297
+                },
+                {
+                  "number": 11,
+                  "pool": 36,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 1261
+                },
+                {
+                  "number": 25,
+                  "pool": 35,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 1225
+                },
+                {
+                  "number": 27,
+                  "pool": 34,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 1189
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 138,
+              "odd": 6,
+              "bands": [
+                1,
+                1,
+                3,
+                1,
+                0
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 9,
+                "recent": 6,
+                "earlier": 132,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 11,
+                "recent": 6,
+                "earlier": 163,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 25,
+                "recent": 7,
+                "earlier": 148,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 27,
+                "recent": 11,
+                "earlier": 173,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 37,
+                "recent": 4,
+                "earlier": 170,
+                "gap": 16,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 33,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 38,
+                  "pool": 33,
+                  "count": 6,
+                  "weight": 64,
+                  "total": 1153
+                },
+                {
+                  "number": 42,
+                  "pool": 32,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 1089
+                },
+                {
+                  "number": 22,
+                  "pool": 31,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 1008
+                },
+                {
+                  "number": 19,
+                  "pool": 30,
+                  "count": 6,
+                  "weight": 64,
+                  "total": 959
+                },
+                {
+                  "number": 44,
+                  "pool": 29,
+                  "count": 6,
+                  "weight": 64,
+                  "total": 895
+                },
+                {
+                  "number": 20,
+                  "pool": 28,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 831
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 185,
+              "odd": 1,
+              "bands": [
+                0,
+                2,
+                1,
+                1,
+                2
+              ],
+              "runs": [
+                [
+                  19,
+                  20
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 19,
+                "recent": 8,
+                "earlier": 165,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 20,
+                "recent": 7,
+                "earlier": 166,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 38,
+                "recent": 11,
+                "earlier": 164,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 44,
+                "recent": 9,
+                "earlier": 158,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 27,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 8,
+                  "pool": 27,
+                  "count": 3,
+                  "weight": 25,
+                  "total": 795
+                },
+                {
+                  "number": 16,
+                  "pool": 26,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 770
+                },
+                {
+                  "number": 23,
+                  "pool": 25,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 689
+                },
+                {
+                  "number": 2,
+                  "pool": 24,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 640
+                },
+                {
+                  "number": 31,
+                  "pool": 23,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 604
+                },
+                {
+                  "number": 45,
+                  "pool": 22,
+                  "count": 3,
+                  "weight": 25,
+                  "total": 555
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 125,
+              "odd": 3,
+              "bands": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 8,
+                "recent": 6,
+                "earlier": 153,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 23,
+                "recent": 8,
+                "earlier": 144,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 31,
+                "recent": 10,
+                "earlier": 161,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 45,
+                "recent": 7,
+                "earlier": 170,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.7731225296442688,
+            "theoreticalDelta": -0.026877470355731292,
+            "pairedDelta": -0.026877470355731292,
+            "adjusted": 1,
+            "interval": [
+              0.7383399209486166,
+              0.809486166007905
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "hot-50",
+      "version": "4.0.0",
+      "games": [
+        [
+          2,
+          13,
+          24,
+          25,
+          35,
+          44
+        ],
+        [
+          10,
+          12,
+          33,
+          38,
+          42,
+          45
+        ],
+        [
+          1,
+          19,
+          22,
+          27,
+          31,
+          34
+        ],
+        [
+          11,
+          16,
+          18,
+          20,
+          32,
+          43
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 25,
+                  "pool": 45,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 3608
+                },
+                {
+                  "number": 13,
+                  "pool": 44,
+                  "count": 10,
+                  "weight": 144,
+                  "total": 3527
+                },
+                {
+                  "number": 44,
+                  "pool": 43,
+                  "count": 9,
+                  "weight": 121,
+                  "total": 3383
+                },
+                {
+                  "number": 35,
+                  "pool": 42,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 3262
+                },
+                {
+                  "number": 2,
+                  "pool": 41,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 3213
+                },
+                {
+                  "number": 24,
+                  "pool": 40,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 3132
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 3,
+              "bands": [
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "runs": [
+                [
+                  24,
+                  25
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 27
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 24,
+                "recent": 7,
+                "earlier": 162,
+                "gap": 7,
+                "gapCensored": false
+              },
+              {
+                "number": 25,
+                "recent": 7,
+                "earlier": 148,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 35,
+                "recent": 5,
+                "earlier": 159,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 44,
+                "recent": 9,
+                "earlier": 158,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 39,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 10,
+                  "pool": 39,
+                  "count": 6,
+                  "weight": 64,
+                  "total": 3051
+                },
+                {
+                  "number": 33,
+                  "pool": 38,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 2987
+                },
+                {
+                  "number": 12,
+                  "pool": 37,
+                  "count": 4,
+                  "weight": 36,
+                  "total": 2951
+                },
+                {
+                  "number": 45,
+                  "pool": 36,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 2915
+                },
+                {
+                  "number": 42,
+                  "pool": 35,
+                  "count": 10,
+                  "weight": 144,
+                  "total": 2834
+                },
+                {
+                  "number": 38,
+                  "pool": 34,
+                  "count": 11,
+                  "weight": 169,
+                  "total": 2690
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 180,
+              "odd": 2,
+              "bands": [
+                1,
+                1,
+                0,
+                2,
+                2
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 6
+            },
+            "reference": [
+              {
+                "number": 10,
+                "recent": 6,
+                "earlier": 157,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 33,
+                "recent": 4,
+                "earlier": 172,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 38,
+                "recent": 11,
+                "earlier": 164,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 45,
+                "recent": 7,
+                "earlier": 170,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 33,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 34,
+                  "pool": 33,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 2521
+                },
+                {
+                  "number": 31,
+                  "pool": 32,
+                  "count": 10,
+                  "weight": 144,
+                  "total": 2440
+                },
+                {
+                  "number": 27,
+                  "pool": 31,
+                  "count": 11,
+                  "weight": 169,
+                  "total": 2296
+                },
+                {
+                  "number": 22,
+                  "pool": 30,
+                  "count": 8,
+                  "weight": 100,
+                  "total": 2127
+                },
+                {
+                  "number": 19,
+                  "pool": 29,
+                  "count": 8,
+                  "weight": 100,
+                  "total": 2027
+                },
+                {
+                  "number": 1,
+                  "pool": 28,
+                  "count": 8,
+                  "weight": 100,
+                  "total": 1927
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 134,
+              "odd": 4,
+              "bands": [
+                1,
+                1,
+                2,
+                2,
+                0
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 1,
+                "recent": 8,
+                "earlier": 164,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 19,
+                "recent": 8,
+                "earlier": 165,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 27,
+                "recent": 11,
+                "earlier": 173,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 31,
+                "recent": 10,
+                "earlier": 161,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 34,
+                "recent": 7,
+                "earlier": 181,
+                "gap": 4,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "hot",
+              "pool": 27,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 27,
+                  "count": 10,
+                  "weight": 144,
+                  "total": 1827
+                },
+                {
+                  "number": 20,
+                  "pool": 26,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 1683
+                },
+                {
+                  "number": 11,
+                  "pool": 25,
+                  "count": 6,
+                  "weight": 64,
+                  "total": 1602
+                },
+                {
+                  "number": 32,
+                  "pool": 24,
+                  "count": 7,
+                  "weight": 81,
+                  "total": 1538
+                },
+                {
+                  "number": 18,
+                  "pool": 23,
+                  "count": 11,
+                  "weight": 169,
+                  "total": 1457
+                },
+                {
+                  "number": 43,
+                  "pool": 22,
+                  "count": 5,
+                  "weight": 49,
+                  "total": 1288
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 140,
+              "odd": 2,
+              "bands": [
+                0,
+                4,
+                0,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 5,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 11,
+                "recent": 6,
+                "earlier": 163,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 20,
+                "recent": 7,
+                "earlier": 166,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 32,
+                "recent": 7,
+                "earlier": 141,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 43,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 10,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.7818181818181819,
+            "theoreticalDelta": -0.018181818181818188,
+            "pairedDelta": -0.018181818181818188,
+            "adjusted": 1,
+            "interval": [
+              0.7446640316205534,
+              0.8189723320158103
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "cold-50",
+      "version": "4.0.0",
+      "games": [
+        [
+          7,
+          21,
+          22,
+          24,
+          34,
+          35
+        ],
+        [
+          4,
+          17,
+          25,
+          28,
+          29,
+          31
+        ],
+        [
+          6,
+          8,
+          26,
+          37,
+          42,
+          44
+        ],
+        [
+          5,
+          12,
+          16,
+          27,
+          36,
+          43
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "cold",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 34,
+                  "pool": 45,
+                  "count": 7,
+                  "weight": 2809,
+                  "total": 128228
+                },
+                {
+                  "number": 35,
+                  "pool": 44,
+                  "count": 5,
+                  "weight": 3025,
+                  "total": 125419
+                },
+                {
+                  "number": 7,
+                  "pool": 43,
+                  "count": 4,
+                  "weight": 3136,
+                  "total": 122394
+                },
+                {
+                  "number": 22,
+                  "pool": 42,
+                  "count": 8,
+                  "weight": 2704,
+                  "total": 119258
+                },
+                {
+                  "number": 24,
+                  "pool": 41,
+                  "count": 7,
+                  "weight": 2809,
+                  "total": 116554
+                },
+                {
+                  "number": 21,
+                  "pool": 40,
+                  "count": 4,
+                  "weight": 3136,
+                  "total": 113745
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 3,
+              "bands": [
+                1,
+                0,
+                3,
+                2,
+                0
+              ],
+              "runs": [
+                [
+                  21,
+                  22
+                ],
+                [
+                  34,
+                  35
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 5
+            },
+            "reference": [
+              {
+                "number": 7,
+                "recent": 4,
+                "earlier": 167,
+                "gap": 12,
+                "gapCensored": false
+              },
+              {
+                "number": 21,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 24,
+                "recent": 7,
+                "earlier": 162,
+                "gap": 7,
+                "gapCensored": false
+              },
+              {
+                "number": 34,
+                "recent": 7,
+                "earlier": 181,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 35,
+                "recent": 5,
+                "earlier": 159,
+                "gap": 4,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "cold",
+              "pool": 39,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 4,
+                  "pool": 39,
+                  "count": 6,
+                  "weight": 2916,
+                  "total": 110609
+                },
+                {
+                  "number": 28,
+                  "pool": 38,
+                  "count": 11,
+                  "weight": 2401,
+                  "total": 107693
+                },
+                {
+                  "number": 31,
+                  "pool": 37,
+                  "count": 10,
+                  "weight": 2500,
+                  "total": 105292
+                },
+                {
+                  "number": 25,
+                  "pool": 36,
+                  "count": 7,
+                  "weight": 2809,
+                  "total": 102792
+                },
+                {
+                  "number": 17,
+                  "pool": 35,
+                  "count": 5,
+                  "weight": 3025,
+                  "total": 99983
+                },
+                {
+                  "number": 29,
+                  "pool": 34,
+                  "count": 5,
+                  "weight": 3025,
+                  "total": 96958
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 134,
+              "odd": 4,
+              "bands": [
+                1,
+                1,
+                3,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 28
+            },
+            "reference": [
+              {
+                "number": 4,
+                "recent": 6,
+                "earlier": 158,
+                "gap": 8,
+                "gapCensored": false
+              },
+              {
+                "number": 17,
+                "recent": 5,
+                "earlier": 166,
+                "gap": 27,
+                "gapCensored": false
+              },
+              {
+                "number": 25,
+                "recent": 7,
+                "earlier": 148,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 31,
+                "recent": 10,
+                "earlier": 161,
+                "gap": 11,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "cold",
+              "pool": 33,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 42,
+                  "pool": 33,
+                  "count": 10,
+                  "weight": 2500,
+                  "total": 93933
+                },
+                {
+                  "number": 8,
+                  "pool": 32,
+                  "count": 6,
+                  "weight": 2916,
+                  "total": 91433
+                },
+                {
+                  "number": 44,
+                  "pool": 31,
+                  "count": 9,
+                  "weight": 2601,
+                  "total": 88517
+                },
+                {
+                  "number": 26,
+                  "pool": 30,
+                  "count": 4,
+                  "weight": 3136,
+                  "total": 85916
+                },
+                {
+                  "number": 37,
+                  "pool": 29,
+                  "count": 4,
+                  "weight": 3136,
+                  "total": 82780
+                },
+                {
+                  "number": 6,
+                  "pool": 28,
+                  "count": 5,
+                  "weight": 3025,
+                  "total": 79644
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 163,
+              "odd": 1,
+              "bands": [
+                2,
+                0,
+                1,
+                1,
+                2
+              ],
+              "runs": [],
+              "maxOverlap": 3,
+              "matchingDraws": 16
+            },
+            "reference": [
+              {
+                "number": 6,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 8,
+                "recent": 6,
+                "earlier": 153,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 26,
+                "recent": 4,
+                "earlier": 162,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 37,
+                "recent": 4,
+                "earlier": 170,
+                "gap": 16,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 44,
+                "recent": 9,
+                "earlier": 158,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "cold",
+              "pool": 27,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 27,
+                  "pool": 27,
+                  "count": 11,
+                  "weight": 2401,
+                  "total": 76619
+                },
+                {
+                  "number": 43,
+                  "pool": 26,
+                  "count": 5,
+                  "weight": 3025,
+                  "total": 74218
+                },
+                {
+                  "number": 12,
+                  "pool": 25,
+                  "count": 4,
+                  "weight": 3136,
+                  "total": 71193
+                },
+                {
+                  "number": 16,
+                  "pool": 24,
+                  "count": 10,
+                  "weight": 2500,
+                  "total": 68057
+                },
+                {
+                  "number": 36,
+                  "pool": 23,
+                  "count": 6,
+                  "weight": 2916,
+                  "total": 65557
+                },
+                {
+                  "number": 5,
+                  "pool": 22,
+                  "count": 4,
+                  "weight": 3136,
+                  "total": 62641
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 139,
+              "odd": 3,
+              "bands": [
+                1,
+                2,
+                1,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 3,
+              "matchingDraws": 32
+            },
+            "reference": [
+              {
+                "number": 5,
+                "recent": 4,
+                "earlier": 151,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 27,
+                "recent": 11,
+                "earlier": 173,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 36,
+                "recent": 6,
+                "earlier": 160,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 43,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 10,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.7565217391304347,
+            "theoreticalDelta": -0.0434782608695653,
+            "pairedDelta": -0.0434782608695653,
+            "adjusted": 1,
+            "interval": [
+              0.7209486166007906,
+              0.7897233201581026
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "overdue",
+      "version": "4.0.0",
+      "games": [
+        [
+          3,
+          15,
+          17,
+          30,
+          37,
+          39
+        ],
+        [
+          7,
+          10,
+          13,
+          26,
+          31,
+          43
+        ],
+        [
+          4,
+          8,
+          21,
+          22,
+          24,
+          38
+        ],
+        [
+          2,
+          11,
+          34,
+          35,
+          36,
+          42
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "overdue",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 17,
+                  "age": 27,
+                  "rank": 1,
+                  "censored": false
+                },
+                {
+                  "number": 30,
+                  "age": 25,
+                  "rank": 2,
+                  "censored": false
+                },
+                {
+                  "number": 3,
+                  "age": 23,
+                  "rank": 3,
+                  "censored": false
+                },
+                {
+                  "number": 15,
+                  "age": 18,
+                  "rank": 4,
+                  "censored": false
+                },
+                {
+                  "number": 39,
+                  "age": 18,
+                  "rank": 5,
+                  "censored": false
+                },
+                {
+                  "number": 37,
+                  "age": 16,
+                  "rank": 6,
+                  "censored": false
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 141,
+              "odd": 5,
+              "bands": [
+                1,
+                2,
+                1,
+                2,
+                0
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 3,
+                "recent": 4,
+                "earlier": 168,
+                "gap": 23,
+                "gapCensored": false
+              },
+              {
+                "number": 15,
+                "recent": 8,
+                "earlier": 162,
+                "gap": 18,
+                "gapCensored": false
+              },
+              {
+                "number": 17,
+                "recent": 5,
+                "earlier": 166,
+                "gap": 27,
+                "gapCensored": false
+              },
+              {
+                "number": 30,
+                "recent": 5,
+                "earlier": 153,
+                "gap": 25,
+                "gapCensored": false
+              },
+              {
+                "number": 37,
+                "recent": 4,
+                "earlier": 170,
+                "gap": 16,
+                "gapCensored": false
+              },
+              {
+                "number": 39,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 18,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "overdue",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 7,
+                  "age": 12,
+                  "rank": 7,
+                  "censored": false
+                },
+                {
+                  "number": 10,
+                  "age": 11,
+                  "rank": 8,
+                  "censored": false
+                },
+                {
+                  "number": 31,
+                  "age": 11,
+                  "rank": 9,
+                  "censored": false
+                },
+                {
+                  "number": 43,
+                  "age": 10,
+                  "rank": 10,
+                  "censored": false
+                },
+                {
+                  "number": 13,
+                  "age": 9,
+                  "rank": 11,
+                  "censored": false
+                },
+                {
+                  "number": 26,
+                  "age": 9,
+                  "rank": 12,
+                  "censored": false
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 130,
+              "odd": 4,
+              "bands": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 7,
+                "recent": 4,
+                "earlier": 167,
+                "gap": 12,
+                "gapCensored": false
+              },
+              {
+                "number": 10,
+                "recent": 6,
+                "earlier": 157,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 26,
+                "recent": 4,
+                "earlier": 162,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 31,
+                "recent": 10,
+                "earlier": 161,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 43,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 10,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "overdue",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 4,
+                  "age": 8,
+                  "rank": 13,
+                  "censored": false
+                },
+                {
+                  "number": 24,
+                  "age": 7,
+                  "rank": 14,
+                  "censored": false
+                },
+                {
+                  "number": 8,
+                  "age": 6,
+                  "rank": 15,
+                  "censored": false
+                },
+                {
+                  "number": 22,
+                  "age": 6,
+                  "rank": 16,
+                  "censored": false
+                },
+                {
+                  "number": 21,
+                  "age": 6,
+                  "rank": 17,
+                  "censored": false
+                },
+                {
+                  "number": 38,
+                  "age": 5,
+                  "rank": 18,
+                  "censored": false
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 117,
+              "odd": 1,
+              "bands": [
+                2,
+                0,
+                3,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  21,
+                  22
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 3
+            },
+            "reference": [
+              {
+                "number": 4,
+                "recent": 6,
+                "earlier": 158,
+                "gap": 8,
+                "gapCensored": false
+              },
+              {
+                "number": 8,
+                "recent": 6,
+                "earlier": 153,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 21,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 24,
+                "recent": 7,
+                "earlier": 162,
+                "gap": 7,
+                "gapCensored": false
+              },
+              {
+                "number": 38,
+                "recent": 11,
+                "earlier": 164,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "overdue",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 36,
+                  "age": 5,
+                  "rank": 19,
+                  "censored": false
+                },
+                {
+                  "number": 42,
+                  "age": 5,
+                  "rank": 20,
+                  "censored": false
+                },
+                {
+                  "number": 35,
+                  "age": 4,
+                  "rank": 21,
+                  "censored": false
+                },
+                {
+                  "number": 11,
+                  "age": 4,
+                  "rank": 22,
+                  "censored": false
+                },
+                {
+                  "number": 34,
+                  "age": 4,
+                  "rank": 23,
+                  "censored": false
+                },
+                {
+                  "number": 2,
+                  "age": 4,
+                  "rank": 24,
+                  "censored": false
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 160,
+              "odd": 2,
+              "bands": [
+                1,
+                1,
+                0,
+                3,
+                1
+              ],
+              "runs": [
+                [
+                  34,
+                  35,
+                  36
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 3
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 11,
+                "recent": 6,
+                "earlier": 163,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 34,
+                "recent": 7,
+                "earlier": 181,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 35,
+                "recent": 5,
+                "earlier": 159,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 36,
+                "recent": 6,
+                "earlier": 160,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.8102766798418972,
+            "theoreticalDelta": 0.010276679841897174,
+            "pairedDelta": 0.010276679841897174,
+            "adjusted": 1,
+            "interval": [
+              0.765217391304348,
+              0.8545454545454546
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "pairs",
+      "version": "4.0.0",
+      "games": [
+        [
+          11,
+          17,
+          18,
+          21,
+          34,
+          44
+        ],
+        [
+          7,
+          13,
+          33,
+          37,
+          38,
+          40
+        ],
+        [
+          1,
+          3,
+          12,
+          27,
+          28,
+          42
+        ],
+        [
+          4,
+          10,
+          16,
+          20,
+          31,
+          41
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "pairs",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 11,
+                  "partner": 21,
+                  "count": 34
+                },
+                {
+                  "number": 21,
+                  "partner": 11,
+                  "count": 34
+                },
+                {
+                  "number": 44,
+                  "score": 50,
+                  "comparedWith": [
+                    11,
+                    21
+                  ]
+                },
+                {
+                  "number": 17,
+                  "score": 66,
+                  "comparedWith": [
+                    11,
+                    21,
+                    44
+                  ]
+                },
+                {
+                  "number": 18,
+                  "score": 89,
+                  "comparedWith": [
+                    11,
+                    21,
+                    44,
+                    17
+                  ]
+                },
+                {
+                  "number": 34,
+                  "score": 114,
+                  "comparedWith": [
+                    11,
+                    21,
+                    44,
+                    17,
+                    18
+                  ]
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 145,
+              "odd": 3,
+              "bands": [
+                0,
+                3,
+                1,
+                1,
+                1
+              ],
+              "runs": [
+                [
+                  17,
+                  18
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 5
+            },
+            "reference": [
+              {
+                "number": 11,
+                "recent": 6,
+                "earlier": 163,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 17,
+                "recent": 5,
+                "earlier": 166,
+                "gap": 27,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 21,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 34,
+                "recent": 7,
+                "earlier": 181,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 44,
+                "recent": 9,
+                "earlier": 158,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "pairs",
+              "pool": 39,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 33,
+                  "partner": 40,
+                  "count": 33
+                },
+                {
+                  "number": 40,
+                  "partner": 33,
+                  "count": 33
+                },
+                {
+                  "number": 37,
+                  "score": 55,
+                  "comparedWith": [
+                    33,
+                    40
+                  ]
+                },
+                {
+                  "number": 13,
+                  "score": 74,
+                  "comparedWith": [
+                    33,
+                    40,
+                    37
+                  ]
+                },
+                {
+                  "number": 38,
+                  "score": 93,
+                  "comparedWith": [
+                    33,
+                    40,
+                    37,
+                    13
+                  ]
+                },
+                {
+                  "number": 7,
+                  "score": 114,
+                  "comparedWith": [
+                    33,
+                    40,
+                    37,
+                    13,
+                    38
+                  ]
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 168,
+              "odd": 4,
+              "bands": [
+                1,
+                1,
+                0,
+                4,
+                0
+              ],
+              "runs": [
+                [
+                  37,
+                  38
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 6
+            },
+            "reference": [
+              {
+                "number": 7,
+                "recent": 4,
+                "earlier": 167,
+                "gap": 12,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 33,
+                "recent": 4,
+                "earlier": 172,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 37,
+                "recent": 4,
+                "earlier": 170,
+                "gap": 16,
+                "gapCensored": false
+              },
+              {
+                "number": 38,
+                "recent": 11,
+                "earlier": 164,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "pairs",
+              "pool": 33,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 1,
+                  "partner": 28,
+                  "count": 31
+                },
+                {
+                  "number": 28,
+                  "partner": 1,
+                  "count": 31
+                },
+                {
+                  "number": 42,
+                  "score": 47,
+                  "comparedWith": [
+                    1,
+                    28
+                  ]
+                },
+                {
+                  "number": 12,
+                  "score": 68,
+                  "comparedWith": [
+                    1,
+                    28,
+                    42
+                  ]
+                },
+                {
+                  "number": 3,
+                  "score": 88,
+                  "comparedWith": [
+                    1,
+                    28,
+                    42,
+                    12
+                  ]
+                },
+                {
+                  "number": 27,
+                  "score": 111,
+                  "comparedWith": [
+                    1,
+                    28,
+                    42,
+                    12,
+                    3
+                  ]
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 113,
+              "odd": 3,
+              "bands": [
+                2,
+                1,
+                2,
+                0,
+                1
+              ],
+              "runs": [
+                [
+                  27,
+                  28
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 4
+            },
+            "reference": [
+              {
+                "number": 1,
+                "recent": 8,
+                "earlier": 164,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 3,
+                "recent": 4,
+                "earlier": 168,
+                "gap": 23,
+                "gapCensored": false
+              },
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 27,
+                "recent": 11,
+                "earlier": 173,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "pairs",
+              "pool": 27,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 10,
+                  "partner": 31,
+                  "count": 31
+                },
+                {
+                  "number": 31,
+                  "partner": 10,
+                  "count": 31
+                },
+                {
+                  "number": 16,
+                  "score": 51,
+                  "comparedWith": [
+                    10,
+                    31
+                  ]
+                },
+                {
+                  "number": 4,
+                  "score": 65,
+                  "comparedWith": [
+                    10,
+                    31,
+                    16
+                  ]
+                },
+                {
+                  "number": 20,
+                  "score": 86,
+                  "comparedWith": [
+                    10,
+                    31,
+                    16,
+                    4
+                  ]
+                },
+                {
+                  "number": 41,
+                  "score": 102,
+                  "comparedWith": [
+                    10,
+                    31,
+                    16,
+                    4,
+                    20
+                  ]
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 122,
+              "odd": 2,
+              "bands": [
+                2,
+                2,
+                0,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 5,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 4,
+                "recent": 6,
+                "earlier": 158,
+                "gap": 8,
+                "gapCensored": false
+              },
+              {
+                "number": 10,
+                "recent": 6,
+                "earlier": 157,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 20,
+                "recent": 7,
+                "earlier": 166,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 31,
+                "recent": 10,
+                "earlier": 161,
+                "gap": 11,
+                "gapCensored": false
+              },
+              {
+                "number": 41,
+                "recent": 7,
+                "earlier": 145,
+                "gap": 0,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.8063241106719368,
+            "theoreticalDelta": 0.006324110671936722,
+            "pairedDelta": 0.006324110671936722,
+            "adjusted": 1,
+            "interval": [
+              0.7691699604743083,
+              0.8403162055335971
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "pattern",
+      "version": "4.0.0",
+      "games": [
+        [
+          1,
+          2,
+          17,
+          20,
+          23,
+          40
+        ],
+        [
+          3,
+          4,
+          5,
+          32,
+          44,
+          45
+        ],
+        [
+          1,
+          8,
+          20,
+          25,
+          27,
+          28
+        ],
+        [
+          2,
+          13,
+          14,
+          23,
+          28,
+          35
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "pattern",
+              "pool": 45,
+              "attempt": 5,
+              "decisions": [
+                {
+                  "number": 20,
+                  "pool": 45
+                },
+                {
+                  "number": 1,
+                  "pool": 44
+                },
+                {
+                  "number": 23,
+                  "pool": 43
+                },
+                {
+                  "number": 40,
+                  "pool": 42
+                },
+                {
+                  "number": 17,
+                  "pool": 41
+                },
+                {
+                  "number": 2,
+                  "pool": 40
+                }
+              ],
+              "filter": {
+                "odds": 3,
+                "sumMin": 100,
+                "sumMax": 149,
+                "adjacent": 1,
+                "unique": true
+              },
+              "batch": 1
+            },
+            "features": {
+              "sum": 103,
+              "odd": 3,
+              "bands": [
+                2,
+                2,
+                1,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 1,
+                "recent": 8,
+                "earlier": 164,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 17,
+                "recent": 5,
+                "earlier": 166,
+                "gap": 27,
+                "gapCensored": false
+              },
+              {
+                "number": 20,
+                "recent": 7,
+                "earlier": 166,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 23,
+                "recent": 8,
+                "earlier": 144,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "pattern",
+              "pool": 45,
+              "attempt": 10,
+              "decisions": [
+                {
+                  "number": 3,
+                  "pool": 45
+                },
+                {
+                  "number": 32,
+                  "pool": 44
+                },
+                {
+                  "number": 44,
+                  "pool": 43
+                },
+                {
+                  "number": 5,
+                  "pool": 42
+                },
+                {
+                  "number": 4,
+                  "pool": 41
+                },
+                {
+                  "number": 45,
+                  "pool": 40
+                }
+              ],
+              "filter": {
+                "odds": 3,
+                "sumMin": 100,
+                "sumMax": 149,
+                "adjacent": 1,
+                "unique": true
+              },
+              "batch": 1
+            },
+            "features": {
+              "sum": 133,
+              "odd": 3,
+              "bands": [
+                3,
+                0,
+                0,
+                1,
+                2
+              ],
+              "runs": [
+                [
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  44,
+                  45
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 33
+            },
+            "reference": [
+              {
+                "number": 3,
+                "recent": 4,
+                "earlier": 168,
+                "gap": 23,
+                "gapCensored": false
+              },
+              {
+                "number": 4,
+                "recent": 6,
+                "earlier": 158,
+                "gap": 8,
+                "gapCensored": false
+              },
+              {
+                "number": 5,
+                "recent": 4,
+                "earlier": 151,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 32,
+                "recent": 7,
+                "earlier": 141,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 44,
+                "recent": 9,
+                "earlier": 158,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 45,
+                "recent": 7,
+                "earlier": 170,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "pattern",
+              "pool": 45,
+              "attempt": 13,
+              "decisions": [
+                {
+                  "number": 1,
+                  "pool": 45
+                },
+                {
+                  "number": 25,
+                  "pool": 44
+                },
+                {
+                  "number": 27,
+                  "pool": 43
+                },
+                {
+                  "number": 28,
+                  "pool": 42
+                },
+                {
+                  "number": 20,
+                  "pool": 41
+                },
+                {
+                  "number": 8,
+                  "pool": 40
+                }
+              ],
+              "filter": {
+                "odds": 3,
+                "sumMin": 100,
+                "sumMax": 149,
+                "adjacent": 1,
+                "unique": true
+              },
+              "batch": 1
+            },
+            "features": {
+              "sum": 109,
+              "odd": 3,
+              "bands": [
+                2,
+                1,
+                3,
+                0,
+                0
+              ],
+              "runs": [
+                [
+                  27,
+                  28
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 1,
+                "recent": 8,
+                "earlier": 164,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 8,
+                "recent": 6,
+                "earlier": 153,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 20,
+                "recent": 7,
+                "earlier": 166,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 25,
+                "recent": 7,
+                "earlier": 148,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 27,
+                "recent": 11,
+                "earlier": 173,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "pattern",
+              "pool": 45,
+              "attempt": 23,
+              "decisions": [
+                {
+                  "number": 14,
+                  "pool": 45
+                },
+                {
+                  "number": 13,
+                  "pool": 44
+                },
+                {
+                  "number": 2,
+                  "pool": 43
+                },
+                {
+                  "number": 35,
+                  "pool": 42
+                },
+                {
+                  "number": 28,
+                  "pool": 41
+                },
+                {
+                  "number": 23,
+                  "pool": 40
+                }
+              ],
+              "filter": {
+                "odds": 3,
+                "sumMin": 100,
+                "sumMax": 149,
+                "adjacent": 1,
+                "unique": true
+              },
+              "batch": 1
+            },
+            "features": {
+              "sum": 115,
+              "odd": 3,
+              "bands": [
+                1,
+                2,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  13,
+                  14
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 14,
+                "recent": 5,
+                "earlier": 169,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 23,
+                "recent": 8,
+                "earlier": 144,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 35,
+                "recent": 5,
+                "earlier": 159,
+                "gap": 4,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.7944664031620553,
+            "theoreticalDelta": -0.005533596837944743,
+            "pairedDelta": -0.005533596837944743,
+            "adjusted": 1,
+            "interval": [
+              0.7462450592885376,
+              0.8411067193675889
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "spread",
+      "version": "4.0.0",
+      "games": [
+        [
+          2,
+          8,
+          15,
+          16,
+          30,
+          43
+        ],
+        [
+          4,
+          14,
+          20,
+          24,
+          33,
+          44
+        ],
+        [
+          3,
+          21,
+          28,
+          34,
+          39,
+          40
+        ],
+        [
+          5,
+          13,
+          22,
+          36,
+          37,
+          42
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 2,
+                  "pool": 45
+                },
+                {
+                  "number": 30,
+                  "pool": 44
+                },
+                {
+                  "number": 8,
+                  "pool": 43
+                },
+                {
+                  "number": 43,
+                  "pool": 42
+                },
+                {
+                  "number": 15,
+                  "pool": 41
+                },
+                {
+                  "number": 16,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 114,
+              "odd": 2,
+              "bands": [
+                2,
+                2,
+                1,
+                0,
+                1
+              ],
+              "runs": [
+                [
+                  15,
+                  16
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 4
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 8,
+                "recent": 6,
+                "earlier": 153,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 15,
+                "recent": 8,
+                "earlier": 162,
+                "gap": 18,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 30,
+                "recent": 5,
+                "earlier": 153,
+                "gap": 25,
+                "gapCensored": false
+              },
+              {
+                "number": 43,
+                "recent": 5,
+                "earlier": 162,
+                "gap": 10,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 39,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 24,
+                  "pool": 39
+                },
+                {
+                  "number": 44,
+                  "pool": 38
+                },
+                {
+                  "number": 4,
+                  "pool": 37
+                },
+                {
+                  "number": 14,
+                  "pool": 36
+                },
+                {
+                  "number": 33,
+                  "pool": 35
+                },
+                {
+                  "number": 20,
+                  "pool": 34
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 139,
+              "odd": 1,
+              "bands": [
+                1,
+                2,
+                1,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 4,
+                "recent": 6,
+                "earlier": 158,
+                "gap": 8,
+                "gapCensored": false
+              },
+              {
+                "number": 14,
+                "recent": 5,
+                "earlier": 169,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 20,
+                "recent": 7,
+                "earlier": 166,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 24,
+                "recent": 7,
+                "earlier": 162,
+                "gap": 7,
+                "gapCensored": false
+              },
+              {
+                "number": 33,
+                "recent": 4,
+                "earlier": 172,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 44,
+                "recent": 9,
+                "earlier": 158,
+                "gap": 1,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 33,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 21,
+                  "pool": 33
+                },
+                {
+                  "number": 39,
+                  "pool": 32
+                },
+                {
+                  "number": 28,
+                  "pool": 31
+                },
+                {
+                  "number": 3,
+                  "pool": 30
+                },
+                {
+                  "number": 34,
+                  "pool": 29
+                },
+                {
+                  "number": 40,
+                  "pool": 28
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 165,
+              "odd": 3,
+              "bands": [
+                1,
+                0,
+                2,
+                3,
+                0
+              ],
+              "runs": [
+                [
+                  39,
+                  40
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 1
+            },
+            "reference": [
+              {
+                "number": 3,
+                "recent": 4,
+                "earlier": 168,
+                "gap": 23,
+                "gapCensored": false
+              },
+              {
+                "number": 21,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 34,
+                "recent": 7,
+                "earlier": 181,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 39,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 18,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 27,
+              "disjoint": true,
+              "decisions": [
+                {
+                  "number": 13,
+                  "pool": 27
+                },
+                {
+                  "number": 36,
+                  "pool": 26
+                },
+                {
+                  "number": 22,
+                  "pool": 25
+                },
+                {
+                  "number": 5,
+                  "pool": 24
+                },
+                {
+                  "number": 37,
+                  "pool": 23
+                },
+                {
+                  "number": 42,
+                  "pool": 22
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 155,
+              "odd": 3,
+              "bands": [
+                1,
+                1,
+                1,
+                2,
+                1
+              ],
+              "runs": [
+                [
+                  36,
+                  37
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 5,
+                "recent": 4,
+                "earlier": 151,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 36,
+                "recent": 6,
+                "earlier": 160,
+                "gap": 5,
+                "gapCensored": false
+              },
+              {
+                "number": 37,
+                "recent": 4,
+                "earlier": 170,
+                "gap": 16,
+                "gapCensored": false
+              },
+              {
+                "number": 42,
+                "recent": 10,
+                "earlier": 151,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.7573122529644268,
+            "theoreticalDelta": -0.04268774703557321,
+            "pairedDelta": -0.04268774703557321,
+            "adjusted": 1,
+            "interval": [
+              0.7162055335968379,
+              0.7976284584980238
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    },
+    {
+      "id": "random",
+      "version": "4.0.0",
+      "games": [
+        [
+          2,
+          13,
+          22,
+          30,
+          34,
+          45
+        ],
+        [
+          2,
+          7,
+          9,
+          15,
+          18,
+          36
+        ],
+        [
+          1,
+          5,
+          17,
+          18,
+          24,
+          29
+        ],
+        [
+          1,
+          5,
+          14,
+          21,
+          32,
+          45
+        ],
+        [
+          12,
+          16,
+          18,
+          28,
+          29,
+          40
+        ]
+      ],
+      "research": {
+        "version": "5.0.0",
+        "recent": 50,
+        "earlier": 1203,
+        "lines": [
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "disjoint": false,
+              "decisions": [
+                {
+                  "number": 30,
+                  "pool": 45
+                },
+                {
+                  "number": 2,
+                  "pool": 44
+                },
+                {
+                  "number": 13,
+                  "pool": 43
+                },
+                {
+                  "number": 45,
+                  "pool": 42
+                },
+                {
+                  "number": 34,
+                  "pool": 41
+                },
+                {
+                  "number": 22,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 146,
+              "odd": 2,
+              "bands": [
+                1,
+                1,
+                2,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 3
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 13,
+                "recent": 10,
+                "earlier": 174,
+                "gap": 9,
+                "gapCensored": false
+              },
+              {
+                "number": 22,
+                "recent": 8,
+                "earlier": 140,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 30,
+                "recent": 5,
+                "earlier": 153,
+                "gap": 25,
+                "gapCensored": false
+              },
+              {
+                "number": 34,
+                "recent": 7,
+                "earlier": 181,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 45,
+                "recent": 7,
+                "earlier": 170,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "disjoint": false,
+              "decisions": [
+                {
+                  "number": 7,
+                  "pool": 45
+                },
+                {
+                  "number": 18,
+                  "pool": 44
+                },
+                {
+                  "number": 36,
+                  "pool": 43
+                },
+                {
+                  "number": 2,
+                  "pool": 42
+                },
+                {
+                  "number": 15,
+                  "pool": 41
+                },
+                {
+                  "number": 9,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 87,
+              "odd": 3,
+              "bands": [
+                3,
+                2,
+                0,
+                1,
+                0
+              ],
+              "runs": [],
+              "maxOverlap": 3,
+              "matchingDraws": 29
+            },
+            "reference": [
+              {
+                "number": 2,
+                "recent": 7,
+                "earlier": 151,
+                "gap": 4,
+                "gapCensored": false
+              },
+              {
+                "number": 7,
+                "recent": 4,
+                "earlier": 167,
+                "gap": 12,
+                "gapCensored": false
+              },
+              {
+                "number": 9,
+                "recent": 6,
+                "earlier": 132,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 15,
+                "recent": 8,
+                "earlier": 162,
+                "gap": 18,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 36,
+                "recent": 6,
+                "earlier": 160,
+                "gap": 5,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "disjoint": false,
+              "decisions": [
+                {
+                  "number": 5,
+                  "pool": 45
+                },
+                {
+                  "number": 1,
+                  "pool": 44
+                },
+                {
+                  "number": 17,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 24,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 94,
+              "odd": 4,
+              "bands": [
+                2,
+                2,
+                2,
+                0,
+                0
+              ],
+              "runs": [
+                [
+                  17,
+                  18
+                ]
+              ],
+              "maxOverlap": 4,
+              "matchingDraws": 2
+            },
+            "reference": [
+              {
+                "number": 1,
+                "recent": 8,
+                "earlier": 164,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 5,
+                "recent": 4,
+                "earlier": 151,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 17,
+                "recent": 5,
+                "earlier": 166,
+                "gap": 27,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 24,
+                "recent": 7,
+                "earlier": 162,
+                "gap": 7,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "disjoint": false,
+              "decisions": [
+                {
+                  "number": 14,
+                  "pool": 45
+                },
+                {
+                  "number": 32,
+                  "pool": 44
+                },
+                {
+                  "number": 5,
+                  "pool": 43
+                },
+                {
+                  "number": 21,
+                  "pool": 42
+                },
+                {
+                  "number": 45,
+                  "pool": 41
+                },
+                {
+                  "number": 1,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 118,
+              "odd": 4,
+              "bands": [
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "runs": [],
+              "maxOverlap": 4,
+              "matchingDraws": 3
+            },
+            "reference": [
+              {
+                "number": 1,
+                "recent": 8,
+                "earlier": 164,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 5,
+                "recent": 4,
+                "earlier": 151,
+                "gap": 3,
+                "gapCensored": false
+              },
+              {
+                "number": 14,
+                "recent": 5,
+                "earlier": 169,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 21,
+                "recent": 4,
+                "earlier": 164,
+                "gap": 6,
+                "gapCensored": false
+              },
+              {
+                "number": 32,
+                "recent": 7,
+                "earlier": 141,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 45,
+                "recent": 7,
+                "earlier": 170,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          },
+          {
+            "selection": {
+              "method": "uniform",
+              "pool": 45,
+              "shared": true,
+              "decisions": [
+                {
+                  "number": 16,
+                  "pool": 45
+                },
+                {
+                  "number": 12,
+                  "pool": 44
+                },
+                {
+                  "number": 28,
+                  "pool": 43
+                },
+                {
+                  "number": 18,
+                  "pool": 42
+                },
+                {
+                  "number": 29,
+                  "pool": 41
+                },
+                {
+                  "number": 40,
+                  "pool": 40
+                }
+              ],
+              "batch": 1
+            },
+            "features": {
+              "sum": 143,
+              "odd": 1,
+              "bands": [
+                0,
+                3,
+                2,
+                1,
+                0
+              ],
+              "runs": [
+                [
+                  28,
+                  29
+                ]
+              ],
+              "maxOverlap": 3,
+              "matchingDraws": 30
+            },
+            "reference": [
+              {
+                "number": 12,
+                "recent": 4,
+                "earlier": 177,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 16,
+                "recent": 10,
+                "earlier": 164,
+                "gap": 0,
+                "gapCensored": false
+              },
+              {
+                "number": 18,
+                "recent": 11,
+                "earlier": 172,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 28,
+                "recent": 11,
+                "earlier": 150,
+                "gap": 1,
+                "gapCensored": false
+              },
+              {
+                "number": 29,
+                "recent": 5,
+                "earlier": 152,
+                "gap": 2,
+                "gapCensored": false
+              },
+              {
+                "number": 40,
+                "recent": 4,
+                "earlier": 171,
+                "gap": 2,
+                "gapCensored": false
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "backtest": {
+            "modelVersion": "5.0.0",
+            "settings": {
+              "trainStart": 1,
+              "developmentEnd": 1000,
+              "evalStart": 1001,
+              "evalEnd": 1253,
+              "window": 0
+            },
+            "first": 1001,
+            "last": 1253,
+            "rounds": 253,
+            "games": 1265,
+            "mean": 0.8,
+            "theoreticalDelta": 0,
+            "pairedDelta": 0,
+            "adjusted": null,
+            "interval": [
+              0.758102766798419,
+              0.8442687747035574
+            ]
+          },
+          "monteCarlo": null
+        }
+      }
+    }
+  ],
+  "sha256": "b13822097ed8129d559039dd48b3484e0c375e9f0de2c16b2911344cb545fb86"
+}
