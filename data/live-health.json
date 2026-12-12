@@ -11,7 +11,7 @@
     "status": "error",
     "round": 1254,
     "reason": "1254회 예측 파일이 추가된 뒤 변경되었습니다.",
-    "checkedAtUTC": "2026-12-11T15:01:16.940Z",
-    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/48808605581"
+    "checkedAtUTC": "2026-12-12T02:32:56.447Z",
+    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/48919792049"
   }
 }
