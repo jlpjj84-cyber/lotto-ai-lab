@@ -97,14 +97,30 @@ function readOfficial(rounds = []) {
 
 export function commitEvidence(round, cwd = root) {
   const path = predictionPath(round);
-  const history = git(['log', '--follow', '--format=%H', 'HEAD', '--', path], false, cwd).toString().trim().split(/\s+/).filter(Boolean);
+  // Each round is a distinct immutable path; --follow can incorrectly traverse
+  // a similar previous round as a copy, even when this file was never changed.
+  const log = git(['log', '--no-renames', '--format=%x00%H', '--name-status', 'HEAD', '--', path], false, cwd).toString();
+  const history = log.split('\0').slice(1).map(entry => {
+    const [sha, ...lines] = entry.trim().split('\n').filter(Boolean);
+    return { sha, changes: lines.map(line => line.split('\t')) };
+  });
   assert(history.length === 1, `${round}회 예측 파일이 추가된 뒤 변경되었습니다.`);
-  const sha = history[0];
+  const [{ sha, changes }] = history;
+  assert(/^[a-f0-9]{40}$/.test(sha) && changes.length === 1 && changes[0][0] === 'A' && changes[0][1] === path,
+    `${round}회 예측 파일이 신규 추가 커밋으로 확정되지 않았습니다.`);
+  // Do not follow copies, but reject a rename into the canonical path.
+  const renames = git(['diff-tree', '--root', '-r', '-M', '--no-commit-id', '--name-status', sha], false, cwd).toString().trim().split('\n');
+  assert(!renames.some(line => {
+    const [status, , destination] = line.split('\t');
+    return status.startsWith('R') && destination === path;
+  }), `${round}회 예측 파일이 이름 변경으로 추가되었습니다.`);
   assert(git(['merge-base', '--is-ancestor', sha, 'HEAD'], true, cwd) !== null, '예측 커밋이 main 이력에 없습니다.');
   const committed = git(['show', `${sha}:${path}`], false, cwd);
   assert(committed.equals(readFileSync(join(cwd, path))), '현재 예측 파일과 확정 커밋이 다릅니다.');
   const archive = git(['show', `${sha}:${archivePath}`], false, cwd);
-  return { sha, record: verifyPrediction(JSON.parse(committed), archive) };
+  const record = JSON.parse(committed);
+  assert(record.round === round, '예측 파일의 회차가 일치하지 않습니다.');
+  return { sha, record: verifyPrediction(record, archive) };
 }
 
 async function verifyRun(record, status, predictionCommit) {
