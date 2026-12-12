@@ -286,3 +286,73 @@ test('Pages uses commit-bound records and removes a later-edited prediction from
     assert.equal(JSON.parse(readFileSync(join(output, '1250.json'))).prediction, null);
   } finally { rmSync(temp, { recursive: true, force: true }); }
 });
+
+test('distinct round paths reject history mutations but not similar previous-round copies', async () => {
+  const { c, archive, record } = await fixture();
+  const { commitEvidence } = await import('../scripts/live-predictions.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'lotto-exact-history-'));
+  const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const path = c.predictionPath(1250);
+  const prior = c.predictionPath(1249);
+  const write = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value, null, 2) + '\n');
+  try {
+    git('init', '-q');
+    git('config', 'user.email', 'lotto-fixture@example.invalid');
+    git('config', 'user.name', 'Lotto test fixture');
+    git('config', 'core.autocrlf', 'false');
+    mkdirSync(join(dir, 'data/predictions'), { recursive: true });
+    writeFileSync(join(dir, 'data/draws.json'), archive);
+    write(prior, { ...record, round: 1249 });
+    git('add', 'data');
+    git('commit', '-qm', 'Prior round fixture');
+    const parent = git('rev-parse', 'HEAD');
+    write(path, record);
+    git('add', path);
+    git('commit', '-qm', 'Freeze new round');
+    const frozen = git('rev-parse', 'HEAD');
+    // The old command follows a highly similar prior-round copy.
+    assert.equal(git('log', '--follow', '--format=%H', 'HEAD', '--', path).split(/\s+/).length, 2);
+    assert.equal(commitEvidence(1250, dir).sha, frozen);
+    write(path, { ...record, round: 9999 });
+    git('add', path);
+    git('commit', '-qm', 'Modify frozen prediction');
+    assert.throws(() => commitEvidence(1250, dir), /추가된 뒤 변경/);
+    git('reset', '--hard', frozen);
+    git('rm', path);
+    git('commit', '-qm', 'Delete frozen prediction');
+    write(path, record);
+    git('add', path);
+    git('commit', '-qm', 'Readd identical prediction');
+    assert.throws(() => commitEvidence(1250, dir), /추가된 뒤 변경/);
+    git('reset', '--hard', parent);
+    git('mv', prior, path);
+    git('commit', '-qm', 'Rename previous prediction');
+    assert.throws(() => commitEvidence(1250, dir), /이름 변경/);
+    git('reset', '--hard', parent);
+    write(path, { ...record, round: 1249 });
+    git('add', path);
+    git('commit', '-qm', 'Wrong round at canonical path');
+    assert.throws(() => commitEvidence(1250, dir), /회차가 일치하지/);
+    git('reset', '--hard', parent);
+    const alternate = 'data/predictions/staged.json';
+    write(alternate, record);
+    git('add', alternate);
+    git('commit', '-qm', 'Same round at alternate path');
+    git('mv', alternate, path);
+    git('commit', '-qm', 'Rename same round into canonical path');
+    assert.throws(() => commitEvidence(1250, dir), /이름 변경/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('existing 1250, 1253 and 1254 predictions resolve to original freeze commits', async () => {
+  const c = await core;
+  const { commitEvidence } = await import('../scripts/live-predictions.mjs');
+  const repo = join(__dirname, '..');
+  for (const round of [1250, 1253]) {
+    const receipt = JSON.parse(readFileSync(join(repo, c.receiptPath(round))));
+    assert.equal(commitEvidence(round, repo).sha, receipt.commit);
+  }
+  assert.equal(commitEvidence(1254, repo).sha, '2025e030f24df3ce99510babc92eb813959384d3');
+});
