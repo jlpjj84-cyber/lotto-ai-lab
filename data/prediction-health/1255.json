@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "round": 1255,
+  "attempt": {
+    "status": "confirmed",
+    "round": 1255,
+    "reason": "마감 전 GitHub 커밋 확인 완료",
+    "checkedAtUTC": "2026-12-18T05:18:10.880Z",
+    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/50231113879"
+  }
+}
