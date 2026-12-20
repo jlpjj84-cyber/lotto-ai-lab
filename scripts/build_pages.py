@@ -51,6 +51,7 @@ FILES = (
     "assets/chain-auto-report.js",
     "assets/chain-auto-ui.js",
     "assets/home.js",
+    "assets/home-picks.js",
     "assets/home.css",
     "assets/strategy-catalog.js",
 )
