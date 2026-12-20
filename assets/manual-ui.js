@@ -194,7 +194,7 @@ $('manualSavePurchase').addEventListener('click', async () => {
 for (const id of ['manualStrategy', 'manualGames', 'manualUnique', 'manualSpread', 'manualSeed', 'manualChainMode']) {
   $(id).addEventListener('change', () => { latest = null; renderLatest(); });
 }
-document.querySelector('[data-tab="generator"]').addEventListener('click', () => {
+document.querySelector('[data-tab="strategy"]').addEventListener('click', () => {
   active = true;
   renderHistory();
   renderEvidence();
