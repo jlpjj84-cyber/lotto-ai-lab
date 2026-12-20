@@ -50,6 +50,8 @@ FILES = (
     "assets/chain-auto-worker.js",
     "assets/chain-auto-report.js",
     "assets/chain-auto-ui.js",
+    "assets/home.js",
+    "assets/home.css",
     "assets/strategy-catalog.js",
 )
 
@@ -59,7 +61,7 @@ def build(destination: Path) -> None:
     def generated(path):
         return (path.parent == destination / 'data' / 'live' and (path.name == 'index.json' or
                  (path.suffix == '.json' and path.stem.isascii() and path.stem.isdecimal()))) or (
-                 path.parent == destination / 'data' / 'chain-auto' and path.name in ('latest.json', 'health.json'))
+                 path.parent == destination / 'data' / 'chain-auto' and path.name in ('latest.json', 'health.json', 'previous.json'))
 
     unexpected = [path for path in destination.rglob("*") if path.is_symlink() or
                   (path.is_file() and path.relative_to(destination).as_posix() not in FILES and not generated(path))]
@@ -76,6 +78,8 @@ def build(destination: Path) -> None:
                 path.unlink()
     subprocess.run(['node', str(ROOT / 'scripts' / 'build-live-index.mjs'), str(live.resolve())], check=True)
     subprocess.run(['node', str(ROOT / 'scripts' / 'update-chain-auto.mjs'), str((destination / 'data' / 'chain-auto').resolve())], check=True)
+    subprocess.run(['node', str(ROOT / 'scripts' / 'build-home-review.mjs'),
+                    str((destination / 'data' / 'chain-auto' / 'previous.json').resolve())], check=True)
 
 
 if __name__ == "__main__":
