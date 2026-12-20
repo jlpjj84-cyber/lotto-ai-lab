@@ -65,7 +65,7 @@
       </button>
     </div>
   </div>
-  <p class="home-note">연쇄 추천은 실험용이며, 모든 조합의 1등 당첨 확률은 같습니다.</p>
+  <p class="home-note">추천 방식과 관계없이 모든 조합의 1등 당첨 확률은 같습니다.</p>
 </section>
 <section id="lab" class="view">
   <div class="section-head"><h1>연구소</h1></div>
@@ -741,6 +741,7 @@ $('resetAll').addEventListener('click',async()=>{
     resetRecordForm();
     makeGenerated();
     renderAll();
+    if (typeof CustomEvent === 'function') window.dispatchEvent(new CustomEvent('lotto-home-reset'));
     notify('로컬 초기화 완료 · 최신 결과 확인으로 당첨 데이터를 다시 불러올 수 있습니다');
   } catch(error) {notify(error.message)}
 });

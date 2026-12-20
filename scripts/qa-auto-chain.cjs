@@ -37,6 +37,19 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       const initial = await page.evaluate(() => ({ source: window.qaService.getState().source, record: window.qaService.getState().record,
         purchase: localStorage.getItem('lotto_lab_v3_private_records') }));
       assert.equal(initial.source, mode === 'failure' ? 'fallback' : mode);
+      const method = page.locator('#homeMethod');
+      assert.equal(await method.inputValue(), 'random');
+      assert.equal(await page.locator('.home-game').count(), 5);
+      await page.locator('.pick-line').first().click();
+      const dialog = page.locator('.home-editor');
+      await dialog.locator('[data-clear]').click();
+      assert.equal(await dialog.locator('[data-apply]').isDisabled(), true);
+      for (const n of [42,11,26,9,5,17]) await dialog.locator(`[data-number="${n}"]`).click();
+      await dialog.locator('[data-apply]').click();
+      assert.equal(await method.inputValue(), 'custom');
+      await page.locator('.home-copy').first().click();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '5 9 11 17 26 42');
+      await method.selectOption('chain-experiment');
       assert.equal(await page.locator('[data-auto-chain="overview"] [data-auto-recommended-line]').count(), mode === 'failure' ? 0 : 5);
       assert.equal(await page.locator('[data-auto-chain="generator"] [data-auto-recommended-line]').count(), mode === 'failure' ? 0 : 5);
       assert.equal(await page.locator('#manualStrategy option').count(), 9);
@@ -76,6 +89,9 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
         await page.reload();
         await page.evaluate(async () => { window.qaService = (await import('./assets/chain-auto-service.js')).getAutoChainService(); });
         await page.waitForFunction(() => window.qaService.getState().phase === 'ready' && window.qaService.getState().source === 'cache');
+        assert.equal(await method.inputValue(), 'chain-experiment');
+        await method.selectOption('custom');
+        assert.deepEqual(await page.locator('.pick-line').first().locator('.home-ball').allTextContents(), ['5','9','11','17','26','42']);
       } else {
         assert.equal(initial.record.result.model.fallback, true); assert.equal(initial.record.result.validation.pValue, null);
         assert.equal(initial.record.result.recommendation.lines.length, 0);
@@ -85,6 +101,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       assert.equal(await page.evaluate(() => localStorage.getItem('lotto-auto-test-keep')), 'original');
       assert.equal(await page.evaluate(() => localStorage.getItem('lotto_lab_v3_private_records')), initial.purchase);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+      await page.locator('[data-tab="lab"]').click();
       await page.locator('[data-tab="chains"]').click();
       await page.screenshot({ path: path.resolve(__dirname, `../.test-tmp/auto-chain-${width}.png`), fullPage: true });
       assert.deepEqual(errors, []); assert.deepEqual(failures, []);

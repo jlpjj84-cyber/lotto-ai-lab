@@ -2,9 +2,10 @@ import { getAutoChainService } from './chain-auto-service.js';
 import { chainRecommendationRecord } from './chain-auto-record.js';
 import { chainRecommendationHTML, currentChainRecommendation } from './chain-auto-report.js';
 import { contextName } from './chain-auto.js';
-import { mountHomeReview, showHomePicks } from './home.js';
+import { mountHomeReview } from './home.js';
+import { mountHomePicks } from './home-picks.js';
 
-const service = getAutoChainService(), mounts = [...document.querySelectorAll('[data-auto-chain]')];
+const service = getAutoChainService(), mounts = [...document.querySelectorAll('[data-auto-chain]:not([data-auto-chain="overview"])')];
 const safe = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fixed = n => Number.isFinite(n) ? n.toFixed(4) : '검증 대기';
 let rows = window.lottoResearchDraws || [], rendered = null, renderedStale = null, selectedMode = 'evidence';
@@ -14,7 +15,7 @@ function download(record) {
   const link = document.createElement('a'); link.href = url; link.download = `lotto-auto-chain-${record.data.last}.json`; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function copyLines(button, output, lines, cutoffUTC) {
+function copyLines(button, output, lines, cutoffUTC, onCopy) {
   button.addEventListener('click', async () => {
     const message = output.querySelector('[data-auto-copy-status]');
     if (Date.now() >= Date.parse(cutoffUTC)) {
@@ -25,6 +26,7 @@ function copyLines(button, output, lines, cutoffUTC) {
     try {
       await navigator.clipboard.writeText(lines.map(line => line.join(' ')).join('\n'));
       message.textContent = '추천 번호를 복사했습니다.';
+      onCopy?.();
     } catch { message.textContent = '번호를 복사하지 못했습니다.'; }
   });
 }
@@ -37,8 +39,6 @@ function renderOverview(output, state) {
         ? '지난 회차 분석입니다. 최신 확정 결과와 다음 회차 추천을 기다리고 있습니다.'
         : '현재 연쇄 점수 추천을 제공할 수 없습니다. 연구실에서 분석 상태와 별도 대조군을 확인할 수 있습니다.') +
       '</p><button class="btn" data-auto-lab>연쇄 연구실 보기</button>';
-  } else if (output.closest('[data-auto-chain="overview"]')) {
-    showHomePicks(output, current, r.recommendation.cutoffUTC, copyLines);
   } else {
     output.innerHTML = `<h3>${current.round}회 연쇄 번호 추천 · 5게임</h3>
       <p class="research-help">1~${current.through}회 기준 · ${safe(current.validation)} · 자동 연구 추천(사전 확정 기록과 별도)</p>
@@ -59,10 +59,6 @@ function render(state) {
     status.textContent = state.phase === 'loading' ? '최신 확정 자료와 저장된 자동 분석을 확인하고 있습니다.' :
       state.phase === 'running' ? `전체 이력 자동 분석·회차별 워크포워드 평가 중 · ${Math.floor(state.progress * 100)}%` :
       state.phase === 'ready' ? `${state.record.data.first}~${state.record.data.last}회 → ${state.record.result.model.target}회 · ${state.source === 'server' ? '자동 갱신 저장본' : state.source === 'cache' ? '자료가 일치하는 저장본' : state.source === 'fallback' ? '점수 분석 실패 · 별도 대조군만 사용 가능' : '자동 분석 완료'}${state.warning ? ' · ' + state.warning : ''}` : state.warning || '확정 자료 대기';
-    if (mount.dataset.autoChain === 'overview') {
-      status.hidden = Boolean(state.record) && !state.warning;
-      if (state.record && state.warning) status.textContent = state.warning;
-    }
     mount.querySelector('[data-auto-progress]').value = state.progress;
     mount.querySelector('[data-auto-progress]').hidden = !['loading', 'running'].includes(state.phase);
     const output = mount.querySelector('[data-auto-result]');
@@ -73,7 +69,7 @@ function render(state) {
     const r = state.record.result;
     const stale = Date.now() >= Date.parse(r.recommendation.cutoffUTC);
     if (rendered === state.record && renderedStale === stale && output.children.length) continue;
-    if (mount.dataset.autoChain === 'overview' || mount.dataset.autoChain === 'generator') {
+    if (mount.dataset.autoChain === 'generator') {
       renderOverview(output, state);
       continue;
     }
@@ -105,6 +101,7 @@ mounts.forEach(mount => mount.addEventListener('change', event => {
   if (event.target.matches('[data-auto-mode]')) { selectedMode = event.target.value; rendered = null; render(service.getState()); }
 }));
 mountHomeReview();
+mountHomePicks(service, copyLines);
 service.subscribe(render);
 window.addEventListener('lotto-draws-changed', event => { rows = event.detail; service.load(rows); });
 if (rows.length) service.load(rows);
