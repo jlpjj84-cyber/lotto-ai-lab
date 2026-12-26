@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "evaluate": {
-    "status": "checked",
+    "status": "idle",
     "round": 1256,
-    "reason": "1회 평가",
-    "checkedAtUTC": "2026-12-26T17:06:35.377Z",
-    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/51979885844"
+    "reason": "평가할 새 확정 예측이 없습니다.",
+    "checkedAtUTC": "2026-12-26T18:06:30.928Z",
+    "workflow": "https://github.com/jlpjj84-cyber/lotto-ai-lab/actions/runs/51987142336"
   },
   "predict": {
     "status": "confirmed",
