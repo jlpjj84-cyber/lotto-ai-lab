@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "round": 1256,
+  "evaluatedAtUTC": "2026-12-26T17:06:35.376Z",
+  "predictionSha256": "4eda750d517a30b12486f6b4095ade6bddb3b96478b9a3aa17fa24c8ae1c6d9b",
+  "commit": "90d6ea03fd78c16cddcd95c0553d90888879cafb",
+  "official": {
+    "round": 1256,
+    "date": "2026-12-26",
+    "numbers": [
+      9,
+      10,
+      15,
+      21,
+      23,
+      40
+    ],
+    "bonus": 28,
+    "prizes": {
+      "1": 2011547200,
+      "2": 66169316,
+      "3": 1687540,
+      "4": 50000,
+      "5": 5000
+    }
+  },
+  "strategies": [
+    {
+      "id": "all-hot",
+      "hits": [
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 0,
+          "bonus": true,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 1,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "hot-30",
+      "hits": [
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 3,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "hot-50",
+      "hits": [
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 2,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 2,
+          "bonus": true,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 4,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "cold-50",
+      "hits": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 2,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 3,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "overdue",
+      "hits": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 2,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 4,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "pairs",
+      "hits": [
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 4,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "pattern",
+      "hits": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": true,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 2,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 3,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "spread",
+      "hits": [
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "games": [
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": true,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 2,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 5,
+      "prize": 0,
+      "unpriced": 0,
+      "spent": 5000
+    },
+    {
+      "id": "random",
+      "hits": [
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "games": [
+        {
+          "matches": 3,
+          "bonus": false,
+          "rank": 5,
+          "prize": 5000
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": true,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 1,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        },
+        {
+          "matches": 0,
+          "bonus": false,
+          "rank": null,
+          "prize": 0
+        }
+      ],
+      "totalHits": 5,
+      "prize": 5000,
+      "unpriced": 0,
+      "spent": 5000
+    }
+  ],
+  "sha256": "d542233b4e25ea225e0672800b8ef2e68a4c001d139422d15be98a1bbc3670fd"
+}
